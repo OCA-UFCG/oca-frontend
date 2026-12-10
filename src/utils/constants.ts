@@ -69,6 +69,7 @@ export const footerLinks = [
   { name: "Colaboradores", path: "/collab" },
   { name: "Infraestrutura", path: "/infra" },
   { name: "FAQ", path: "/faq" },
+  { name: "Croqui", path: "/croqui" },
 ];
 
 export const sections: ISections = {
