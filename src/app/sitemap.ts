@@ -7,6 +7,7 @@ const PAGES = [
   "/projetos",
   "/pesquisa",
   "/map",
+  "/croqui",
   "/about",
   "/team",
   "/collab",
