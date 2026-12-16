@@ -63,15 +63,6 @@ export const PARTNERS = [
   { name: "SEMAS-PE", img: "/redesign/parceiro-semas-pe.png", w: 517, h: 114 },
 ];
 
-// Páginas fora do menu principal, linkadas só no rodapé.
-export const footerLinks = [
-  { name: "Equipe", path: "/team" },
-  { name: "Colaboradores", path: "/collab" },
-  { name: "Infraestrutura", path: "/infra" },
-  { name: "FAQ", path: "/faq" },
-  { name: "Croqui", path: "/croqui" },
-];
-
 export const sections: ISections = {
   home: { name: "Início", path: "/" },
   projects: {
