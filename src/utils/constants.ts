@@ -82,7 +82,11 @@ export const sections: ISections = {
       ...Object.fromEntries(
         PROJECTS.map(({ slug, name, menu }) => [
           slug,
-          { name: menu ?? name, path: `/projetos/${slug}` },
+          {
+            name: menu ?? name,
+            projectSlug: slug,
+            path: `/projetos/${slug}`,
+          },
         ]),
       ),
     },

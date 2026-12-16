@@ -4,6 +4,8 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import { LuPlay, LuX } from "react-icons/lu";
 import { PlayButton, VideoDialog } from "./styles";
+import { interpolate } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries";
 
 // O box só tem a capa (não carrega nada do YouTube até o clique);
 // o player abre grande, onde a qualidade escolhida pelo YouTube é melhor.
@@ -11,10 +13,12 @@ export default function VideoBox({
   src,
   poster,
   title,
+  labels,
 }: {
   src: string;
   poster: string;
   title: string;
+  labels: Dictionary["video"];
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
@@ -23,7 +27,7 @@ export default function VideoBox({
     <>
       <PlayButton
         type="button"
-        aria-label={`Assistir: ${title}`}
+        aria-label={interpolate(labels.watch, { title })}
         onClick={() => {
           setOpen(true);
           dialog.current?.showModal();
@@ -45,7 +49,7 @@ export default function VideoBox({
       >
         <button
           type="button"
-          aria-label="Fechar"
+          aria-label={labels.close}
           onClick={() => dialog.current?.close()}
         >
           <LuX size={24} aria-hidden />

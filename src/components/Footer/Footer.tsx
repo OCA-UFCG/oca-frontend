@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { localizePath } from "@/i18n/config";
-import { useLocale } from "@/i18n/LocaleProvider";
+import { useLocale, useSectionLabel } from "@/i18n/LocaleProvider";
 import {
   CONTACT_EMAIL,
   channels,
@@ -21,11 +21,10 @@ import {
   Top,
   Wrapper,
 } from "./Footer.styles";
-import { ISection } from "@/utils/interfaces";
 
 const Footer = () => {
   const { locale, t } = useLocale();
-  const label = ({ navKey, name }: ISection) => (navKey ? t.nav[navKey] : name);
+  const label = useSectionLabel();
 
   return (
     <Wrapper>

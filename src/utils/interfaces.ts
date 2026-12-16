@@ -35,6 +35,7 @@ export interface IOCAChannel {
 export interface ISection {
   name: string;
   navKey?: keyof CommonDictionary["nav"];
+  projectSlug?: string; // item do menu Projetos: o nome vem de CommonDictionary.projectMenu
   path?: string;
   children?: { [key: string]: ISection };
 }

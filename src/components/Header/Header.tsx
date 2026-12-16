@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { MdKeyboardArrowDown, MdMenu, MdClose } from "react-icons/md";
 import { LOCALES, localizePath, stripLocale } from "@/i18n/config";
-import { useLocale } from "@/i18n/LocaleProvider";
+import { useLocale, useSectionLabel } from "@/i18n/LocaleProvider";
 import { sections } from "@/utils/constants";
 import { ISection } from "@/utils/interfaces";
 import {
@@ -33,7 +33,7 @@ const Header = () => {
   // Caminho sem o /en: é o que se compara com os paths de constants.ts.
   const pathname = stripLocale(usePathname());
   const [open, setOpen] = useState(false);
-  const label = ({ navKey, name }: ISection) => (navKey ? t.nav[navKey] : name);
+  const label = useSectionLabel();
 
   return (
     <Bar $overlay={pathname === "/"}>

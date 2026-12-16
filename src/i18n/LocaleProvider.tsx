@@ -3,6 +3,7 @@
 import { createContext, useContext, type ReactNode } from "react";
 import type { Locale } from "./config";
 import type { CommonDictionary } from "./dictionaries";
+import type { ISection } from "@/utils/interfaces";
 
 interface LocaleContextValue {
   locale: Locale;
@@ -35,4 +36,19 @@ export const useLocale = (): LocaleContextValue => {
   }
 
   return value;
+};
+
+/**
+ * Rótulo de um item de menu (constants.ts) no idioma atual; sem chave de
+ * tradução, cai no nome em português.
+ * @example const label = useSectionLabel(); label(sections.home)
+ */
+export const useSectionLabel = (): ((section: ISection) => string) => {
+  const { t } = useLocale();
+
+  return ({ navKey, projectSlug, name }) => {
+    if (navKey) return t.nav[navKey];
+
+    return (projectSlug && t.projectMenu[projectSlug]) || name;
+  };
 };

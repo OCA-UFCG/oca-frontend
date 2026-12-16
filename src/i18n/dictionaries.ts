@@ -1,6 +1,7 @@
 import type { Locale } from "./config";
 import ptBR from "./dictionaries/pt-BR.json";
 import enJson from "./dictionaries/en.json";
+import { getProjectMenu } from "./projects";
 
 // Mesmo formato do atlas-desertificacao-frontend: um JSON por idioma,
 // agrupado por seção. O português é a referência dos tipos; anotar o inglês
@@ -23,11 +24,18 @@ export const getDictionary = (locale: Locale): Dictionary =>
 export type CommonDictionary = Pick<
   Dictionary,
   "header" | "languages" | "nav" | "footer" | "carousel"
->;
+> & { projectMenu: Record<string, string> };
 
 /** Parte usada por componentes de cliente de todas as páginas (header, rodapé, carrossel). */
 export const getCommonDictionary = (locale: Locale): CommonDictionary => {
   const { header, languages, nav, footer, carousel } = getDictionary(locale);
 
-  return { header, languages, nav, footer, carousel };
+  return {
+    header,
+    languages,
+    nav,
+    footer,
+    carousel,
+    projectMenu: getProjectMenu(locale),
+  };
 };

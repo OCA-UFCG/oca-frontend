@@ -86,5 +86,32 @@
     "sending": "Enviando…",
     "sent": "Inscrição enviada. Obrigado!",
     "error": "Não foi possível enviar. Tente de novo."
+  },
+  "projectsPage": {
+    "title": "Projetos",
+    "intro": "Nossos projetos integram ciência, dados e inovação para orientar decisões públicas e apoiar ações de conservação ambiental, convivência com a seca e desenvolvimento territorial.",
+    "numbersLabel": "Projetos em números",
+    "numbers": {
+      "projects": "projetos",
+      "platforms": "plataformas",
+      "partners": "parceiros"
+    },
+    "all": "Todos os projetos"
+  },
+  "projectPage": {
+    "aboutProject": "Sobre o projeto",
+    "openPlatform": "Acessar plataforma",
+    "platformScreenAlt": "Tela da plataforma {name}",
+    "aboutPlatform": "Sobre a plataforma",
+    "partners": "Parceiros",
+    "gallery": "Galeria e registros",
+    "videoTitle": "Vídeo — {name}",
+    "others": "Conheça outros projetos do OCA",
+    "allProjects": "Ver todos os projetos",
+    "learnMore": "Saiba mais"
+  },
+  "video": {
+    "watch": "Assistir: {title}",
+    "close": "Fechar"
   }
 }

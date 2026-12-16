@@ -18,7 +18,9 @@ import {
   Text,
 } from "./styles";
 import VideoBox from "./VideoBox";
-import { localizePath, type LocaleParams } from "@/i18n/config";
+import { interpolate, localizePath, type LocaleParams } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
+import { findProject } from "@/i18n/projects";
 
 type ProjectParams = { params: LocaleParams["params"] & { slug: string } };
 
@@ -27,10 +29,8 @@ export const dynamicParams = false;
 export const generateStaticParams = () =>
   PROJECTS.map(({ slug }) => ({ slug }));
 
-const findProject = (slug: string) => PROJECTS.find((p) => p.slug === slug);
-
 export const generateMetadata = ({ params }: ProjectParams) => {
-  const project = findProject(params.slug);
+  const project = findProject(params.slug, params.lang);
 
   return { title: project?.title ?? project?.name };
 };
@@ -38,12 +38,14 @@ export const generateMetadata = ({ params }: ProjectParams) => {
 const external = { target: "_blank", rel: "noopener noreferrer" };
 
 export default function ProjectPage({ params }: ProjectParams) {
-  const project = findProject(params.slug);
+  const project = findProject(params.slug, params.lang);
   if (!project) notFound();
+
+  const { projectPage: t, video: videoText } = getDictionary(params.lang);
 
   const { name, title, status, partners, about, platform, gallery, video } =
     project;
-  const others = project.others.map((slug) => findProject(slug)!);
+  const others = project.others.map((slug) => findProject(slug, params.lang)!);
 
   return (
     <Template>
@@ -54,7 +56,7 @@ export default function ProjectPage({ params }: ProjectParams) {
       <Intro>
         <span>{status}</span>
         <h1>{title ?? name}</h1>
-        <SubHeading>Sobre o projeto</SubHeading>
+        <SubHeading>{t.aboutProject}</SubHeading>
         <Text>
           {about.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
@@ -77,14 +79,14 @@ export default function ProjectPage({ params }: ProjectParams) {
               <p>{platform.summary}</p>
               {platform.url && (
                 <ButtonLink href={platform.url} {...external}>
-                  Acessar plataforma <LuExternalLink size={16} aria-hidden />
+                  {t.openPlatform} <LuExternalLink size={16} aria-hidden />
                 </ButtonLink>
               )}
             </div>
             <Screenshot>
               <Image
                 src={platform.screenshot}
-                alt={`Tela da plataforma ${platform.name}`}
+                alt={interpolate(t.platformScreenAlt, { name: platform.name })}
                 fill
                 sizes="(max-width: 1000px) 100vw, 640px"
               />
@@ -92,7 +94,7 @@ export default function ProjectPage({ params }: ProjectParams) {
           </Platform>
 
           <Intro>
-            <SubHeading>Sobre a plataforma</SubHeading>
+            <SubHeading>{t.aboutPlatform}</SubHeading>
             <Text>
               {platform.about.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
@@ -108,17 +110,21 @@ export default function ProjectPage({ params }: ProjectParams) {
       )}
 
       <Light>
-        <SubHeading>Parceiros</SubHeading>
+        <SubHeading>{t.partners}</SubHeading>
         <PartnerLogos names={[...partners, "UFCG"]} />
       </Light>
 
       {gallery && (
         <Light>
-          <SubHeading>Galeria e registros</SubHeading>
+          <SubHeading>{t.gallery}</SubHeading>
           <Gallery>
             {video && (
               <li>
-                <VideoBox {...video} title={`Vídeo — ${name}`} />
+                <VideoBox
+                  {...video}
+                  title={interpolate(t.videoTitle, { name })}
+                  labels={videoText}
+                />
               </li>
             )}
             {gallery.map((src) => (
@@ -137,9 +143,9 @@ export default function ProjectPage({ params }: ProjectParams) {
 
       <Light>
         <SectionTop>
-          <Heading>Conheça outros projetos do OCA</Heading>
+          <Heading>{t.others}</Heading>
           <ButtonLink href={localizePath("/projetos", params.lang)} $small>
-            Ver todos os projetos <LuArrowRight size={16} aria-hidden />
+            {t.allProjects} <LuArrowRight size={16} aria-hidden />
           </ButtonLink>
         </SectionTop>
         <Others>
@@ -159,7 +165,7 @@ export default function ProjectPage({ params }: ProjectParams) {
                   href={localizePath(`/projetos/${slug}`, params.lang)}
                   data-card
                 >
-                  Saiba mais <LuArrowRight size={16} aria-hidden />
+                  {t.learnMore} <LuArrowRight size={16} aria-hidden />
                 </Link>
               </div>
             </li>

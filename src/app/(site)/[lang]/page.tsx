@@ -26,7 +26,8 @@ import {
   SectionTop,
 } from "@/components/Redesign/styles";
 import { INSTAGRAM_URL, WHATSAPP_URL } from "@/utils/constants";
-import { HOME_PROJECTS, PLATFORM_PROJECTS, PROJECTS } from "@/utils/projects";
+import { PROJECTS } from "@/utils/projects";
+import { getHomeProjects, getPlatformProjects } from "@/i18n/projects";
 import {
   Eyebrow,
   Follow,
@@ -95,7 +96,7 @@ export default function Home({ params }: LocaleParams) {
         </SectionTop>
         <Carousel label={home.projectsTitle}>
           <Cards>
-            {HOME_PROJECTS.map((project) => (
+            {getHomeProjects(params.lang).map((project) => (
               <ProjectCard
                 key={project.slug}
                 project={project}
@@ -115,7 +116,7 @@ export default function Home({ params }: LocaleParams) {
         </SectionTop>
         <Carousel label={home.platformsTitle}>
           <Cards>
-            {PLATFORM_PROJECTS.map(({ slug, platform }) => {
+            {getPlatformProjects(params.lang).map(({ slug, platform }) => {
               const { name, summary, card, url } = platform!;
 
               return (

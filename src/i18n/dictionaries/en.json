@@ -86,5 +86,32 @@
     "sending": "Sending…",
     "sent": "Subscription sent. Thank you!",
     "error": "Could not send. Please try again."
+  },
+  "projectsPage": {
+    "title": "Projects",
+    "intro": "Our projects combine science, data and innovation to guide public decisions and support environmental conservation, drought resilience and territorial development.",
+    "numbersLabel": "Projects in numbers",
+    "numbers": {
+      "projects": "projects",
+      "platforms": "platforms",
+      "partners": "partners"
+    },
+    "all": "All projects"
+  },
+  "projectPage": {
+    "aboutProject": "About the project",
+    "openPlatform": "Open platform",
+    "platformScreenAlt": "Screenshot of the {name} platform",
+    "aboutPlatform": "About the platform",
+    "partners": "Partners",
+    "gallery": "Gallery and records",
+    "videoTitle": "Video — {name}",
+    "others": "Discover other OCA projects",
+    "allProjects": "See all projects",
+    "learnMore": "Learn more"
+  },
+  "video": {
+    "watch": "Watch: {title}",
+    "close": "Close"
   }
 }
