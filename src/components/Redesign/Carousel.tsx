@@ -1,6 +1,7 @@
 "use client";
 
 import { ReactNode, useEffect, useRef, useState } from "react";
+import { useLocale } from "@/i18n/LocaleProvider";
 import styled from "styled-components";
 import { LuArrowLeft, LuArrowRight } from "react-icons/lu";
 import { MOBILE } from "./styles";
@@ -14,6 +15,7 @@ export default function Carousel({
   label: string;
   children: ReactNode;
 }) {
+  const { t } = useLocale();
   const track = useRef<HTMLDivElement>(null);
   const [page, setPage] = useState(0);
   const [pages, setPages] = useState(1);
@@ -61,7 +63,7 @@ export default function Carousel({
               type="button"
               onClick={() => go(-1)}
               disabled={page === 0}
-              aria-label="Anterior"
+              aria-label={t.carousel.previous}
             >
               <LuArrowLeft size={16} aria-hidden />
             </button>
@@ -69,7 +71,7 @@ export default function Carousel({
               type="button"
               onClick={() => go(1)}
               disabled={page === pages - 1}
-              aria-label="Próximo"
+              aria-label={t.carousel.next}
             >
               <LuArrowRight size={16} aria-hidden />
             </button>

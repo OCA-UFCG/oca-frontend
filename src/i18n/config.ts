@@ -20,6 +20,16 @@ export interface LocaleParams {
   params: { lang: Locale };
 }
 
+/**
+ * Preenche os {campos} de um texto do dicionário.
+ * @example interpolate("Tela da plataforma {name}", { name: "SEDES" })
+ */
+export const interpolate = (
+  template: string,
+  values: Record<string, string>,
+): string =>
+  template.replace(/\{(\w+)\}/g, (match, key: string) => values[key] ?? match);
+
 export const isLocale = (value: string): value is Locale =>
   (LOCALES as readonly string[]).includes(value);
 

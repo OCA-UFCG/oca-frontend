@@ -40,18 +40,21 @@ import {
   WhoText,
 } from "./styles";
 import NewsletterForm from "./NewsletterForm";
-import { localizePath, type LocaleParams } from "@/i18n/config";
+import { interpolate, localizePath, type LocaleParams } from "@/i18n/config";
+import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
 
 // Números do Figma de 08/11/2026.
-const STATS = [
-  { value: `${String(PROJECTS.length).padStart(2, "0")}+`, label: "Projetos" },
-  { value: "15+", label: "Anos de atuação" },
-  { value: "50+", label: "Participantes" },
-  { value: "20+", label: "Parceiros institucionais" },
+const STATS: { value: string; key: keyof Dictionary["home"]["stats"] }[] = [
+  { value: `${String(PROJECTS.length).padStart(2, "0")}+`, key: "projects" },
+  { value: "15+", key: "years" },
+  { value: "50+", key: "participants" },
+  { value: "20+", key: "partners" },
 ];
 
 export default function Home({ params }: LocaleParams) {
   const href = (path: string) => localizePath(path, params.lang);
+  const t = getDictionary(params.lang);
+  const home = t.home;
 
   return (
     <Template>
@@ -63,22 +66,19 @@ export default function Home({ params }: LocaleParams) {
           priority
           sizes="100vw"
         />
-        <h1>Ciência para entender e proteger a Caatinga e o Nordeste</h1>
-        <p>
-          Do monitoramento aos dados abertos: conheça os projetos e as
-          plataformas que o OCA desenvolve para o Semiárido brasileiro.
-        </p>
+        <h1>{home.heroTitle}</h1>
+        <p>{home.heroText}</p>
         <ButtonLink href={href("/projetos")} $small>
-          Conheça nossos projetos
+          {home.heroCta}
         </ButtonLink>
       </Hero>
 
-      <Stats aria-label="O OCA em números">
-        {STATS.map(({ value, label }) => (
-          <li key={label}>
+      <Stats aria-label={home.stats.label}>
+        {STATS.map(({ value, key }) => (
+          <li key={key}>
             <LuChartColumn size={24} aria-hidden />
             <strong>{value}</strong>
-            {label}
+            {home.stats[key]}
           </li>
         ))}
       </Stats>
@@ -86,14 +86,14 @@ export default function Home({ params }: LocaleParams) {
       <Section $tone="surface">
         <SectionTop>
           <div>
-            <Eyebrow>Portfólio</Eyebrow>
-            <Heading>Projetos</Heading>
+            <Eyebrow>{home.projectsEyebrow}</Eyebrow>
+            <Heading>{home.projectsTitle}</Heading>
           </div>
           <ButtonLink href={href("/projetos")} $small>
-            Ver todos os projetos <LuArrowRight size={16} aria-hidden />
+            {home.allProjects} <LuArrowRight size={16} aria-hidden />
           </ButtonLink>
         </SectionTop>
-        <Carousel label="Projetos">
+        <Carousel label={home.projectsTitle}>
           <Cards>
             {HOME_PROJECTS.map((project) => (
               <ProjectCard
@@ -109,11 +109,11 @@ export default function Home({ params }: LocaleParams) {
       <Section $tone="background">
         <SectionTop>
           <div>
-            <Eyebrow>Ferramentas digitais</Eyebrow>
-            <Heading>Plataformas</Heading>
+            <Eyebrow>{home.platformsEyebrow}</Eyebrow>
+            <Heading>{home.platformsTitle}</Heading>
           </div>
         </SectionTop>
-        <Carousel label="Plataformas">
+        <Carousel label={home.platformsTitle}>
           <Cards>
             {PLATFORM_PROJECTS.map(({ slug, platform }) => {
               const { name, summary, card, url } = platform!;
@@ -123,7 +123,7 @@ export default function Home({ params }: LocaleParams) {
                   <Thumb>
                     <Image
                       src={card}
-                      alt={`Tela da plataforma ${name}`}
+                      alt={interpolate(home.platformScreenAlt, { name })}
                       fill
                       sizes="382px"
                     />
@@ -138,11 +138,11 @@ export default function Home({ params }: LocaleParams) {
                         rel="noopener noreferrer"
                         data-card
                       >
-                        Acessar <LuExternalLink size={16} aria-hidden />
+                        {home.access} <LuExternalLink size={16} aria-hidden />
                       </ButtonLink>
                     ) : (
                       <ButtonLink href={href(`/projetos/${slug}`)} data-card>
-                        Saiba mais <LuArrowRight size={16} aria-hidden />
+                        {home.learnMore} <LuArrowRight size={16} aria-hidden />
                       </ButtonLink>
                     )}
                   </CardBody>
@@ -157,36 +157,31 @@ export default function Home({ params }: LocaleParams) {
         <WhoPhoto>
           <Image
             src="/redesign/sobre-equipe.jpg"
-            alt="Equipe do OCA reunida em frente a um prédio da UFCG"
+            alt={home.whoPhotoAlt}
             fill
             sizes="(max-width: 1000px) 100vw, 50vw"
           />
           <Sparkle size={32} floating />
         </WhoPhoto>
         <WhoText>
-          <p>QUEM SOMOS</p>
-          <h2>Observatório da Caatinga e Desertificação</h2>
-          <p>
-            O Observatório da Caatinga e Desertificação (OCA) é um grupo
-            transdisciplinar de pesquisa, inovação e inteligência territorial
-            dedicado à produção de evidências para políticas públicas no
-            Nordeste, no Semiárido e na Caatinga.
-          </p>
+          <p>{home.whoEyebrow}</p>
+          <h2>{home.whoTitle}</h2>
+          <p>{home.whoText}</p>
           <ButtonLink href={href("/about")} $small>
-            Saiba mais
+            {home.learnMore}
           </ButtonLink>
         </WhoText>
       </Who>
 
       <Section $tone="surface">
-        <Heading>Parceiros</Heading>
-        <Carousel label="Parceiros">
+        <Heading>{home.partnersTitle}</Heading>
+        <Carousel label={home.partnersTitle}>
           <PartnerLogos />
         </Carousel>
       </Section>
 
       <Follow>
-        <Heading>Acompanhe o OCA</Heading>
+        <Heading>{home.followTitle}</Heading>
         <FollowCards>
           <Card>
             <h3>
@@ -195,14 +190,14 @@ export default function Home({ params }: LocaleParams) {
               </IconBadge>
               Instagram
             </h3>
-            <InstagramGrid count={3} />
+            <InstagramGrid count={3} locale={params.lang} />
             <p>@oca.ufcg</p>
             <ButtonLink
               href={INSTAGRAM_URL}
               target="_blank"
               rel="noopener noreferrer"
             >
-              Seguir
+              {home.follow}
             </ButtonLink>
           </Card>
           <Card>
@@ -210,22 +205,19 @@ export default function Home({ params }: LocaleParams) {
               <IconBadge>
                 <FaWhatsapp size={18} aria-hidden />
               </IconBadge>
-              Canal no WhatsApp
+              {home.whatsappTitle}
             </h3>
-            <p>
-              Entre no nosso canal no WhatsApp e receba novidades sobre o OCA
-              diretamente no celular.
-            </p>
+            <p>{home.whatsappText}</p>
             {WHATSAPP_URL ? (
               <ButtonLink
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Entrar no canal
+                {home.whatsappCta}
               </ButtonLink>
             ) : (
-              <Button disabled>Entrar no canal</Button>
+              <Button disabled>{home.whatsappCta}</Button>
             )}
           </Card>
           <Card>
@@ -233,9 +225,9 @@ export default function Home({ params }: LocaleParams) {
               <IconBadge>
                 <LuMail size={18} aria-hidden />
               </IconBadge>
-              Informativo por e-mail
+              {home.newsletterTitle}
             </h3>
-            <NewsletterForm />
+            <NewsletterForm locale={params.lang} t={t.newsletter} />
           </Card>
         </FollowCards>
       </Follow>

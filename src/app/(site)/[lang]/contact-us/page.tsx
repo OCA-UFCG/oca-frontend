@@ -3,6 +3,7 @@ import Template from "@/templates/hubTemplate";
 import ContactForm from "@/components/ContactForm/ContactForm";
 import { CONTACT_EMAIL, INSTAGRAM_URL } from "@/utils/constants";
 import { InstagramGrid } from "@/components/Redesign/Blocks";
+import { type LocaleParams } from "@/i18n/config";
 import {
   Address,
   Channels,
@@ -25,7 +26,7 @@ import {
 const MAP_URL =
   "https://maps.google.com/maps?q=Universidade+Federal+de+Campina+Grande,+Rua+Apr%C3%ADgio+Veloso,+882&z=16&output=embed";
 
-const ContactUsPage = () => {
+const ContactUsPage = ({ params }: LocaleParams) => {
   return (
     <Template>
       <Hero $blob="/redesign/blob-rosa.svg">
@@ -71,7 +72,7 @@ const ContactUsPage = () => {
                 @oca.ufcg
               </a>
             </Value>
-            <InstagramGrid count={6} />
+            <InstagramGrid count={6} locale={params.lang} />
             <ButtonLink
               href={INSTAGRAM_URL}
               target="_blank"

@@ -35,20 +35,12 @@ export const channels: IOCAChannel[] = [
 export const CONTACT_EMAIL = "obs.caatinga@gmail.com";
 
 // ponytail: posts fixos no repositório; trocar pelos 6 mais recentes quando a OCA mandar
+// O texto alternativo de cada post fica em "instagram" nos dicionários de src/i18n, pelo id.
 export const INSTAGRAM_POSTS = [
-  {
-    src: "/redesign/instagram-1.jpg",
-    alt: "Post: Grandes projetos se constroem no cotidiano",
-  },
-  {
-    src: "/redesign/instagram-2.jpg",
-    alt: "Post: agenda internacional do PPGECA com a Western University",
-  },
-  {
-    src: "/redesign/instagram-3.jpg",
-    alt: "Post: conhecendo a equipe de computação do OCA",
-  },
-];
+  { id: "instagram-1", src: "/redesign/instagram-1.jpg" },
+  { id: "instagram-2", src: "/redesign/instagram-2.jpg" },
+  { id: "instagram-3", src: "/redesign/instagram-3.jpg" },
+] as const;
 
 export const PARTNERS = [
   { name: "Sudene", img: "/redesign/parceiro-sudene.png", w: 744, h: 420 },

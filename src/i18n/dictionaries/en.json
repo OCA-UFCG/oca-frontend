@@ -30,5 +30,61 @@
     "morePages": "More pages",
     "ufcgLogoAlt": "Federal University of Campina Grande",
     "copyright": "OCA — Caatinga and Desertification Observatory · Federal University of Campina Grande"
+  },
+  "carousel": {
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "projectCard": {
+    "platform": "Platform",
+    "period": "Period",
+    "partners": "Partners",
+    "learnMore": "Learn more"
+  },
+  "instagram": {
+    "instagram-1": "Post: Great projects are built day by day",
+    "instagram-2": "Post: PPGECA's international agenda with Western University",
+    "instagram-3": "Post: meet OCA's computing team"
+  },
+  "home": {
+    "stats": {
+      "label": "OCA in numbers",
+      "projects": "Projects",
+      "years": "Years of activity",
+      "participants": "Participants",
+      "partners": "Institutional partners"
+    },
+    "heroTitle": "Science to understand and protect the Caatinga and Northeast Brazil",
+    "heroText": "From monitoring to open data: explore the projects and platforms OCA develops for the Brazilian Semi-arid region.",
+    "heroCta": "Explore our projects",
+    "projectsEyebrow": "Portfolio",
+    "projectsTitle": "Projects",
+    "allProjects": "See all projects",
+    "platformsEyebrow": "Digital tools",
+    "platformsTitle": "Platforms",
+    "platformScreenAlt": "Screenshot of the {name} platform",
+    "access": "Open",
+    "learnMore": "Learn more",
+    "whoPhotoAlt": "OCA team gathered in front of a UFCG building",
+    "whoEyebrow": "WHO WE ARE",
+    "whoTitle": "Caatinga and Desertification Observatory",
+    "whoText": "The Caatinga and Desertification Observatory (OCA) is a transdisciplinary research, innovation and territorial intelligence group dedicated to producing evidence for public policy in Northeast Brazil, the Semi-arid region and the Caatinga.",
+    "partnersTitle": "Partners",
+    "followTitle": "Follow OCA",
+    "follow": "Follow",
+    "whatsappTitle": "WhatsApp channel",
+    "whatsappText": "Join our WhatsApp channel and get OCA news straight to your phone.",
+    "whatsappCta": "Join the channel",
+    "newsletterTitle": "Email newsletter"
+  },
+  "newsletter": {
+    "namePlaceholder": "Enter your name",
+    "nameLabel": "Name",
+    "emailPlaceholder": "Enter your email",
+    "emailLabel": "Email",
+    "submit": "Subscribe",
+    "sending": "Sending…",
+    "sent": "Subscription sent. Thank you!",
+    "error": "Could not send. Please try again."
   }
 }

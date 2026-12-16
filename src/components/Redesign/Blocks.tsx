@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { LuArrowRight, LuCalendarDays, LuTag } from "react-icons/lu";
 import { localizePath, type Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
 import { IProject } from "@/utils/projects";
 import { INSTAGRAM_POSTS, INSTAGRAM_URL, PARTNERS } from "@/utils/constants";
 import {
@@ -14,10 +15,17 @@ import {
 } from "./styles";
 
 // Grade de posts fixos do Instagram; repete a lista até completar `count`.
-export const InstagramGrid = ({ count }: { count: number }) => (
+export const InstagramGrid = ({
+  count,
+  locale,
+}: {
+  count: number;
+  locale: Locale;
+}) => (
   <Posts>
     {Array.from({ length: count }, (_, i) => {
-      const { src, alt } = INSTAGRAM_POSTS[i % INSTAGRAM_POSTS.length];
+      const { id, src } = INSTAGRAM_POSTS[i % INSTAGRAM_POSTS.length];
+      const alt = getDictionary(locale).instagram[id];
 
       return (
         <a
@@ -65,35 +73,44 @@ export const ProjectCard = ({
 }: {
   project: IProject;
   locale: Locale;
-}) => (
-  <li>
-    <Cover>
-      <Image src={image} alt="" fill sizes="(max-width: 1000px) 300px, 420px" />
-      <div>
-        <span data-status>{status}</span>
-        {platform && <span>Plataforma</span>}
-      </div>
-      <h3>{name}</h3>
-    </Cover>
-    <CardBody>
-      <p>{summary}</p>
-      {period && (
-        <small>
-          <LuCalendarDays size={18} aria-label="Período" />
-          {period}
-        </small>
-      )}
-      <CardFooter>
-        <span>
-          <LuTag size={16} aria-label="Parceiros" />
-          {partners.map((partner) => (
-            <em key={partner}>{partner}</em>
-          ))}
-        </span>
-        <Link href={localizePath(`/projetos/${slug}`, locale)} data-card>
-          Saiba mais <LuArrowRight size={16} aria-hidden />
-        </Link>
-      </CardFooter>
-    </CardBody>
-  </li>
-);
+}) => {
+  const t = getDictionary(locale).projectCard;
+
+  return (
+    <li>
+      <Cover>
+        <Image
+          src={image}
+          alt=""
+          fill
+          sizes="(max-width: 1000px) 300px, 420px"
+        />
+        <div>
+          <span data-status>{status}</span>
+          {platform && <span>{t.platform}</span>}
+        </div>
+        <h3>{name}</h3>
+      </Cover>
+      <CardBody>
+        <p>{summary}</p>
+        {period && (
+          <small>
+            <LuCalendarDays size={18} aria-label={t.period} />
+            {period}
+          </small>
+        )}
+        <CardFooter>
+          <span>
+            <LuTag size={16} aria-label={t.partners} />
+            {partners.map((partner) => (
+              <em key={partner}>{partner}</em>
+            ))}
+          </span>
+          <Link href={localizePath(`/projetos/${slug}`, locale)} data-card>
+            {t.learnMore} <LuArrowRight size={16} aria-hidden />
+          </Link>
+        </CardFooter>
+      </CardBody>
+    </li>
+  );
+};

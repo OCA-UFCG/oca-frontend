@@ -30,5 +30,61 @@
     "morePages": "Mais páginas",
     "ufcgLogoAlt": "Universidade Federal de Campina Grande",
     "copyright": "OCA — Observatório da Caatinga e Desertificação · Universidade Federal de Campina Grande"
+  },
+  "carousel": {
+    "previous": "Anterior",
+    "next": "Próximo"
+  },
+  "projectCard": {
+    "platform": "Plataforma",
+    "period": "Período",
+    "partners": "Parceiros",
+    "learnMore": "Saiba mais"
+  },
+  "instagram": {
+    "instagram-1": "Post: Grandes projetos se constroem no cotidiano",
+    "instagram-2": "Post: agenda internacional do PPGECA com a Western University",
+    "instagram-3": "Post: conhecendo a equipe de computação do OCA"
+  },
+  "home": {
+    "stats": {
+      "label": "O OCA em números",
+      "projects": "Projetos",
+      "years": "Anos de atuação",
+      "participants": "Participantes",
+      "partners": "Parceiros institucionais"
+    },
+    "heroTitle": "Ciência para entender e proteger a Caatinga e o Nordeste",
+    "heroText": "Do monitoramento aos dados abertos: conheça os projetos e as plataformas que o OCA desenvolve para o Semiárido brasileiro.",
+    "heroCta": "Conheça nossos projetos",
+    "projectsEyebrow": "Portfólio",
+    "projectsTitle": "Projetos",
+    "allProjects": "Ver todos os projetos",
+    "platformsEyebrow": "Ferramentas digitais",
+    "platformsTitle": "Plataformas",
+    "platformScreenAlt": "Tela da plataforma {name}",
+    "access": "Acessar",
+    "learnMore": "Saiba mais",
+    "whoPhotoAlt": "Equipe do OCA reunida em frente a um prédio da UFCG",
+    "whoEyebrow": "QUEM SOMOS",
+    "whoTitle": "Observatório da Caatinga e Desertificação",
+    "whoText": "O Observatório da Caatinga e Desertificação (OCA) é um grupo transdisciplinar de pesquisa, inovação e inteligência territorial dedicado à produção de evidências para políticas públicas no Nordeste, no Semiárido e na Caatinga.",
+    "partnersTitle": "Parceiros",
+    "followTitle": "Acompanhe o OCA",
+    "follow": "Seguir",
+    "whatsappTitle": "Canal no WhatsApp",
+    "whatsappText": "Entre no nosso canal no WhatsApp e receba novidades sobre o OCA diretamente no celular.",
+    "whatsappCta": "Entrar no canal",
+    "newsletterTitle": "Informativo por e-mail"
+  },
+  "newsletter": {
+    "namePlaceholder": "Digite seu nome",
+    "nameLabel": "Nome",
+    "emailPlaceholder": "Digite seu melhor e-mail",
+    "emailLabel": "E-mail",
+    "submit": "Inscrever-se",
+    "sending": "Enviando…",
+    "sent": "Inscrição enviada. Obrigado!",
+    "error": "Não foi possível enviar. Tente de novo."
   }
 }

@@ -22,12 +22,12 @@ export const getDictionary = (locale: Locale): Dictionary =>
 
 export type CommonDictionary = Pick<
   Dictionary,
-  "header" | "languages" | "nav" | "footer"
+  "header" | "languages" | "nav" | "footer" | "carousel"
 >;
 
-/** Parte usada pelo header e pelo rodapé, que são componentes de cliente. */
+/** Parte usada por componentes de cliente de todas as páginas (header, rodapé, carrossel). */
 export const getCommonDictionary = (locale: Locale): CommonDictionary => {
-  const { header, languages, nav, footer } = getDictionary(locale);
+  const { header, languages, nav, footer, carousel } = getDictionary(locale);
 
-  return { header, languages, nav, footer };
+  return { header, languages, nav, footer, carousel };
 };
