@@ -18,6 +18,9 @@ import {
   Text,
 } from "./styles";
 import VideoBox from "./VideoBox";
+import { localizePath, type LocaleParams } from "@/i18n/config";
+
+type ProjectParams = { params: LocaleParams["params"] & { slug: string } };
 
 // ponytail: "Últimas atualizações" do design entra quando houver fonte de notícias (Contentful)
 export const dynamicParams = false;
@@ -26,7 +29,7 @@ export const generateStaticParams = () =>
 
 const findProject = (slug: string) => PROJECTS.find((p) => p.slug === slug);
 
-export const generateMetadata = ({ params }: { params: { slug: string } }) => {
+export const generateMetadata = ({ params }: ProjectParams) => {
   const project = findProject(params.slug);
 
   return { title: project?.title ?? project?.name };
@@ -34,7 +37,7 @@ export const generateMetadata = ({ params }: { params: { slug: string } }) => {
 
 const external = { target: "_blank", rel: "noopener noreferrer" };
 
-export default function ProjectPage({ params }: { params: { slug: string } }) {
+export default function ProjectPage({ params }: ProjectParams) {
   const project = findProject(params.slug);
   if (!project) notFound();
 
@@ -135,7 +138,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
       <Light>
         <SectionTop>
           <Heading>Conheça outros projetos do OCA</Heading>
-          <ButtonLink href="/projetos" $small>
+          <ButtonLink href={localizePath("/projetos", params.lang)} $small>
             Ver todos os projetos <LuArrowRight size={16} aria-hidden />
           </ButtonLink>
         </SectionTop>
@@ -152,7 +155,10 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
               </div>
               <div>
                 {short ?? name}
-                <Link href={`/projetos/${slug}`} data-card>
+                <Link
+                  href={localizePath(`/projetos/${slug}`, params.lang)}
+                  data-card
+                >
                   Saiba mais <LuArrowRight size={16} aria-hidden />
                 </Link>
               </div>

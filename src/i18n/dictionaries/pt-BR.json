@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "title": "Observatório da Caatinga",
+    "description": "Observatório da Caatinga"
+  },
+  "header": {
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu",
+    "language": "Idioma: português",
+    "languageShort": "PT"
+  },
+  "languages": {
+    "pt-BR": "Português",
+    "en": "English"
+  },
+  "nav": {
+    "home": "Início",
+    "projects": "Projetos",
+    "allProjects": "Todos os projetos",
+    "research": "Pesquisa",
+    "about": "Sobre",
+    "contact": "Contato",
+    "team": "Equipe",
+    "collab": "Colaboradores",
+    "infra": "Infraestrutura",
+    "faq": "FAQ",
+    "croqui": "Croqui"
+  },
+  "footer": {
+    "morePages": "Mais páginas",
+    "ufcgLogoAlt": "Universidade Federal de Campina Grande",
+    "copyright": "OCA — Observatório da Caatinga e Desertificação · Universidade Federal de Campina Grande"
+  }
+}

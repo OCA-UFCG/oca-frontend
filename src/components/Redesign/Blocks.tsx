@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { LuArrowRight, LuCalendarDays, LuTag } from "react-icons/lu";
+import { localizePath, type Locale } from "@/i18n/config";
 import { IProject } from "@/utils/projects";
 import { INSTAGRAM_POSTS, INSTAGRAM_URL, PARTNERS } from "@/utils/constants";
 import {
@@ -60,8 +61,10 @@ export const Sparkle = ({
 
 export const ProjectCard = ({
   project: { slug, name, status, period, partners, summary, image, platform },
+  locale,
 }: {
   project: IProject;
+  locale: Locale;
 }) => (
   <li>
     <Cover>
@@ -87,7 +90,7 @@ export const ProjectCard = ({
             <em key={partner}>{partner}</em>
           ))}
         </span>
-        <Link href={`/projetos/${slug}`} data-card>
+        <Link href={localizePath(`/projetos/${slug}`, locale)} data-card>
           Saiba mais <LuArrowRight size={16} aria-hidden />
         </Link>
       </CardFooter>

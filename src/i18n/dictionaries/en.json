@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "title": "Caatinga Observatory",
+    "description": "Caatinga Observatory"
+  },
+  "header": {
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "language": "Language: English",
+    "languageShort": "EN"
+  },
+  "languages": {
+    "pt-BR": "Português",
+    "en": "English"
+  },
+  "nav": {
+    "home": "Home",
+    "projects": "Projects",
+    "allProjects": "All projects",
+    "research": "Research",
+    "about": "About",
+    "contact": "Contact",
+    "team": "Team",
+    "collab": "Collaborators",
+    "infra": "Infrastructure",
+    "faq": "FAQ",
+    "croqui": "Croqui"
+  },
+  "footer": {
+    "morePages": "More pages",
+    "ufcgLogoAlt": "Federal University of Campina Grande",
+    "copyright": "OCA — Caatinga and Desertification Observatory · Federal University of Campina Grande"
+  }
+}

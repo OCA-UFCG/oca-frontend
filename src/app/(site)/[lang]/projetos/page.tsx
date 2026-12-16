@@ -6,6 +6,7 @@ import {
   Numbers,
   Title,
 } from "@/components/Redesign/styles";
+import { type LocaleParams } from "@/i18n/config";
 import { PROJECTS } from "@/utils/projects";
 import { Grid, List } from "./styles";
 
@@ -16,7 +17,7 @@ const NUMBERS = [
   { value: "50+", label: "parceiros" },
 ];
 
-export default function Projects() {
+export default function Projects({ params }: LocaleParams) {
   return (
     <Template>
       <HeroGrid $blob="/redesign/blob-verde-projetos.svg">
@@ -42,7 +43,11 @@ export default function Projects() {
         <Heading>Todos os projetos</Heading>
         <Grid>
           {PROJECTS.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
+            <ProjectCard
+              key={project.slug}
+              project={project}
+              locale={params.lang}
+            />
           ))}
         </Grid>
       </List>

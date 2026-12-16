@@ -4,6 +4,7 @@ import {
   ISections,
   INews,
   IContactStatus,
+  ISection,
 } from "./interfaces";
 import { PROJECTS } from "./projects";
 
@@ -64,21 +65,28 @@ export const PARTNERS = [
 ];
 
 // Páginas fora do menu principal, linkadas só no rodapé.
-export const footerLinks = [
-  { name: "Equipe", path: "/team" },
-  { name: "Colaboradores", path: "/collab" },
-  { name: "Infraestrutura", path: "/infra" },
-  { name: "FAQ", path: "/faq" },
-  { name: "Croqui", path: "/croqui" },
+// navKey aponta o texto em src/i18n/dictionaries/*.json; name fica como o
+// rótulo em português, usado quando não há navKey (nomes de projeto).
+export const footerLinks: ISection[] = [
+  { name: "Equipe", navKey: "team", path: "/team" },
+  { name: "Colaboradores", navKey: "collab", path: "/collab" },
+  { name: "Infraestrutura", navKey: "infra", path: "/infra" },
+  { name: "FAQ", navKey: "faq", path: "/faq" },
+  { name: "Croqui", navKey: "croqui", path: "/croqui" },
 ];
 
 export const sections: ISections = {
-  home: { name: "Início", path: "/" },
+  home: { name: "Início", navKey: "home", path: "/" },
   projects: {
     name: "Projetos",
+    navKey: "projects",
     path: "/projetos",
     children: {
-      all: { name: "Todos os projetos", path: "/projetos" },
+      all: {
+        name: "Todos os projetos",
+        navKey: "allProjects",
+        path: "/projetos",
+      },
       ...Object.fromEntries(
         PROJECTS.map(({ slug, name, menu }) => [
           slug,
@@ -87,9 +95,9 @@ export const sections: ISections = {
       ),
     },
   },
-  research: { name: "Pesquisa", path: "/pesquisa" },
-  about: { name: "Sobre", path: "/about" },
-  contact: { name: "Contato", path: "/contact-us" },
+  research: { name: "Pesquisa", navKey: "research", path: "/pesquisa" },
+  about: { name: "Sobre", navKey: "about", path: "/about" },
+  contact: { name: "Contato", navKey: "contact", path: "/contact-us" },
 };
 
 export const defaultEEInfo: IEEInfo = {

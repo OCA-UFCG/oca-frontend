@@ -1,4 +1,5 @@
 import { Document } from "@contentful/rich-text-types";
+import type { CommonDictionary } from "@/i18n/dictionaries";
 
 export interface IImage {
   url: string;
@@ -33,6 +34,7 @@ export interface IOCAChannel {
 
 export interface ISection {
   name: string;
+  navKey?: keyof CommonDictionary["nav"];
   path?: string;
   children?: { [key: string]: ISection };
 }

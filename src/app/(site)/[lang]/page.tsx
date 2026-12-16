@@ -40,6 +40,7 @@ import {
   WhoText,
 } from "./styles";
 import NewsletterForm from "./NewsletterForm";
+import { localizePath, type LocaleParams } from "@/i18n/config";
 
 // Números do Figma de 08/11/2026.
 const STATS = [
@@ -49,7 +50,9 @@ const STATS = [
   { value: "20+", label: "Parceiros institucionais" },
 ];
 
-export default function Home() {
+export default function Home({ params }: LocaleParams) {
+  const href = (path: string) => localizePath(path, params.lang);
+
   return (
     <Template>
       <Hero>
@@ -65,7 +68,7 @@ export default function Home() {
           Do monitoramento aos dados abertos: conheça os projetos e as
           plataformas que o OCA desenvolve para o Semiárido brasileiro.
         </p>
-        <ButtonLink href="/projetos" $small>
+        <ButtonLink href={href("/projetos")} $small>
           Conheça nossos projetos
         </ButtonLink>
       </Hero>
@@ -86,14 +89,18 @@ export default function Home() {
             <Eyebrow>Portfólio</Eyebrow>
             <Heading>Projetos</Heading>
           </div>
-          <ButtonLink href="/projetos" $small>
+          <ButtonLink href={href("/projetos")} $small>
             Ver todos os projetos <LuArrowRight size={16} aria-hidden />
           </ButtonLink>
         </SectionTop>
         <Carousel label="Projetos">
           <Cards>
             {HOME_PROJECTS.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
+              <ProjectCard
+                key={project.slug}
+                project={project}
+                locale={params.lang}
+              />
             ))}
           </Cards>
         </Carousel>
@@ -134,7 +141,7 @@ export default function Home() {
                         Acessar <LuExternalLink size={16} aria-hidden />
                       </ButtonLink>
                     ) : (
-                      <ButtonLink href={`/projetos/${slug}`} data-card>
+                      <ButtonLink href={href(`/projetos/${slug}`)} data-card>
                         Saiba mais <LuArrowRight size={16} aria-hidden />
                       </ButtonLink>
                     )}
@@ -165,7 +172,7 @@ export default function Home() {
             dedicado à produção de evidências para políticas públicas no
             Nordeste, no Semiárido e na Caatinga.
           </p>
-          <ButtonLink href="/about" $small>
+          <ButtonLink href={href("/about")} $small>
             Saiba mais
           </ButtonLink>
         </WhoText>
