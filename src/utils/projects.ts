@@ -175,7 +175,7 @@ export const PROJECTS: IProject[] = [
     menu: "Floresta em Pé, Renda Justa",
     short: "Caativar",
     status: "Em andamento",
-    period: "2016–2020",
+    period: "2026 – atualmente",
     partners: ["Sudene"],
     summary:
       "O projeto estrutura e disponibiliza informações sobre o mercado de carbono na Caatinga por meio da plataforma Caativar. A iniciativa busca apoiar decisões sobre projetos de carbono que conciliem a conservação da vegetação nativa e a geração de renda nos territórios.",
