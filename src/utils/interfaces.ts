@@ -127,7 +127,6 @@ export interface INews {
 export interface IContactStatus {
   [status: string]: {
     icon: string;
-    message: string;
     animation?: string;
   };
 }

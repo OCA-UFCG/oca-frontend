@@ -133,24 +133,13 @@ export const defaultNews: INews[] = [
   },
 ];
 
+// Ícone de cada estado do botão do formulário de contato; o texto fica em
+// "contactForm.status" nos dicionários de src/i18n.
 export const contactStatus: IContactStatus = {
-  success: {
-    message: "Mensagem enviada",
-    icon: "check",
-  },
-  error: {
-    message: "Enviar novamente",
-    icon: "retry",
-  },
-  loading: {
-    message: "Enviando...",
-    icon: "loading",
-    animation: "spin",
-  },
-  default: {
-    message: "Enviar",
-    icon: "send",
-  },
+  success: { icon: "check" },
+  error: { icon: "retry" },
+  loading: { icon: "loading", animation: "spin" },
+  default: { icon: "send" },
 };
 
 export const MAP_TIFF_STYLE =

@@ -13,29 +13,23 @@ import { addDetails } from "@/utils/publications";
 import { RESEARCH_PAGE_QUERY } from "@/utils/queries";
 import Publications from "./Publications";
 import { Lines } from "./styles";
+import { type LocaleParams } from "@/i18n/config";
+import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
 
 export const revalidate = REVALIDATE;
 
-const LINES = [
-  {
-    name: "Avaliação de Serviços Ecossistêmicos no Semiárido",
-    img: "/redesign/linha-arvore.jpg",
-  },
-  {
-    name: "Modelagem ambiental e climática da Caatinga",
-    img: "/redesign/linha-modelagem.jpg",
-  },
-  {
-    name: "Desenvolvimento de Plataformas Computacionais para Gestão Socioambiental",
-    img: "/redesign/linha-plataformas.jpg",
-  },
-  {
-    name: "Monitoramento da desertificação",
-    img: "/redesign/linha-pedras.jpg",
-  },
+// Os nomes das linhas ficam em "research.lines" nos dicionários de src/i18n.
+const LINES: { key: keyof Dictionary["research"]["lines"]; img: string }[] = [
+  { key: "ecosystemServices", img: "/redesign/linha-arvore.jpg" },
+  { key: "modeling", img: "/redesign/linha-modelagem.jpg" },
+  { key: "platforms", img: "/redesign/linha-plataformas.jpg" },
+  { key: "desertification", img: "/redesign/linha-pedras.jpg" },
 ];
 
-export default async function Research() {
+export default async function Research({ params }: LocaleParams) {
+  const { research: t, publications: publicationsText } = getDictionary(
+    params.lang,
+  );
   const {
     publicationsCollection: { items },
   }: { publicationsCollection: { items: IPublication[] } } =
@@ -44,24 +38,19 @@ export default async function Research() {
   const numbers = [
     {
       value: `${String(publications.length).padStart(2, "0")}+`,
-      label: "publicações",
+      label: t.numbers.publications,
     },
-    { value: "30+", label: "pesquisadores" },
+    { value: "30+", label: t.numbers.researchers },
   ];
 
   return (
     <Template>
       <HeroGrid $blob="/redesign/blob-bege.svg">
         <div>
-          <Title>Pesquisas</Title>
-          <p>
-            Desenvolvemos pesquisas em rede para compreender as dinâmicas
-            ambientais, climáticas e socioeconômicas da Caatinga e subsidiar
-            políticas públicas voltadas à conservação e ao uso sustentável dos
-            recursos naturais.
-          </p>
+          <Title>{t.title}</Title>
+          <p>{t.intro}</p>
         </div>
-        <Numbers aria-label="Pesquisa em números">
+        <Numbers aria-label={t.numbersLabel}>
           {numbers.map(({ value, label }) => (
             <li key={label}>
               <strong>{value}</strong>
@@ -72,30 +61,25 @@ export default async function Research() {
       </HeroGrid>
 
       <Lines>
-        <p>O QUE PESQUISAMOS</p>
-        <Heading>Linhas de pesquisa</Heading>
-        <p>
-          Nossas pesquisas integram diferentes áreas do conhecimento e são
-          desenvolvidas por doutores, mestres e estudantes de graduação e
-          pós-graduação da UFCG e de instituições parceiras. Esse trabalho se
-          organiza em quatro linhas:
-        </p>
+        <p>{t.linesEyebrow}</p>
+        <Heading>{t.linesTitle}</Heading>
+        <p>{t.linesText}</p>
         <ul>
-          {LINES.map(({ name, img }) => (
-            <li key={name}>
+          {LINES.map(({ key, img }) => (
+            <li key={key}>
               <Image
                 src={img}
                 alt=""
                 fill
                 sizes="(max-width: 1000px) 100vw, 640px"
               />
-              <span>{name}</span>
+              <span>{t.lines[key]}</span>
             </li>
           ))}
         </ul>
       </Lines>
 
-      <Publications items={publications} />
+      <Publications items={publications} t={publicationsText} />
     </Template>
   );
 }

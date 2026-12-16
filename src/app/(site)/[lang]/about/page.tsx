@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { IconType } from "react-icons";
 import { LuBookOpen, LuChartLine, LuUsers } from "react-icons/lu";
 import Template from "@/templates/hubTemplate";
 import { PartnerLogos, Sparkle } from "@/components/Redesign/Blocks";
@@ -17,75 +18,53 @@ import {
   Who,
   Work,
 } from "./styles";
+import { type LocaleParams } from "@/i18n/config";
+import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
 
 // Conteúdo estático do design (Figma "Página OCA", tela Sobre).
-const PILLARS = [
-  { name: "Ciência", Icon: LuBookOpen },
-  { name: "Tecnologia", Icon: LuChartLine },
-  { name: "Conhecimento local", Icon: LuUsers },
+// Os textos ficam em "about" nos dicionários de src/i18n.
+const PILLARS: { key: keyof Dictionary["about"]["pillars"]; Icon: IconType }[] =
+  [
+    { key: "science", Icon: LuBookOpen },
+    { key: "technology", Icon: LuChartLine },
+    { key: "localKnowledge", Icon: LuUsers },
+  ];
+
+const AREAS: { key: keyof Dictionary["about"]["areas"]; img: string }[] = [
+  { key: "platforms", img: "/redesign/area-plataformas.jpg" },
+  { key: "monitoring", img: "/redesign/area-monitoramento.jpg" },
+  { key: "geospatial", img: "/redesign/area-geoespacial.jpg" },
+  { key: "indicators", img: "/redesign/area-indicadores.jpg" },
 ];
 
-const AREAS = [
-  {
-    title: "Plataformas digitais e ferramentas de apoio à gestão territorial",
-    img: "/redesign/area-plataformas.jpg",
-  },
-  {
-    title: "Monitoramento socioambiental e inteligência territorial",
-    img: "/redesign/area-monitoramento.jpg",
-  },
-  {
-    title: "Análise geoespacial e sensoriamento remoto",
-    img: "/redesign/area-geoespacial.jpg",
-  },
-  {
-    title: "Indicadores e evidências para políticas públicas",
-    img: "/redesign/area-indicadores.jpg",
-  },
-];
+export default function About({ params }: LocaleParams) {
+  const t = getDictionary(params.lang).about;
 
-export default function About() {
   return (
     <Template>
       <Hero $blob="/redesign/blob-bege.svg">
-        <Title>Sobre</Title>
-        <p>
-          Transformamos ciência em soluções para territórios mais resilientes e
-          sustentáveis. Olhamos para a Caatinga e o Semiárido como lugares de
-          pessoas, saberes e modos de vida, e trabalhamos com comunidades e
-          instituições para transformar dados em decisões que melhoram a vida de
-          quem vive e atua nesses territórios.
-        </p>
+        <Title>{t.title}</Title>
+        <p>{t.intro}</p>
       </Hero>
 
       <Who>
         <div>
-          <Heading>Quem somos</Heading>
-          <p>
-            O Observatório da Caatinga e Desertificação (OCA) é um grupo
-            transdisciplinar de pesquisa, inovação e inteligência territorial
-            dedicado à produção de evidências para políticas públicas no
-            Nordeste, no Semiárido e na Caatinga.
-          </p>
+          <Heading>{t.whoTitle}</Heading>
+          <p>{t.whoText}</p>
           <UfcgNote>
             <Image
               src="/redesign/parceiro-ufcg.png"
-              alt="Brasão da UFCG"
+              alt={t.ufcgCrestAlt}
               width={96}
               height={97}
             />
-            <p>
-              Vinculado à Universidade Federal de Campina Grande (UFCG), o OCA
-              produz conhecimento e desenvolve plataformas que facilitam o
-              acesso a dados e ajudam a compreender as dinâmicas desses
-              territórios.
-            </p>
+            <p>{t.ufcgText}</p>
           </UfcgNote>
         </div>
         <Photo $ratio="628 / 382">
           <Image
             src="/redesign/sobre-equipe.jpg"
-            alt="Equipe do OCA reunida em frente a um prédio da UFCG"
+            alt={t.teamPhotoAlt}
             fill
             sizes="(max-width: 1000px) 100vw, 640px"
           />
@@ -96,22 +75,13 @@ export default function About() {
       <Territory>
         <TerritoryText>
           <Sparkle size={48} />
-          <h2>
-            Onde muitos veem apenas características naturais, enxergamos
-            territórios, pessoas e modos de vida.
-          </h2>
-          <p>
-            Com esse olhar, estudamos as secas, a degradação da terra e a
-            desertificação para gerar conhecimento e soluções que contribuam
-            para a conservação dos ecossistemas, a melhoria das condições de
-            vida e o fortalecimento da capacidade dos territórios de enfrentar
-            esses desafios.
-          </p>
+          <h2>{t.territoryTitle}</h2>
+          <p>{t.territoryText}</p>
         </TerritoryText>
         <TerritoryPhoto>
           <Image
             src="/redesign/sobre-territorio.jpg"
-            alt="Cachoeira entre paredões de pedra e vegetação da Caatinga"
+            alt={t.territoryPhotoAlt}
             fill
             sizes="(max-width: 1000px) 100vw, 50vw"
           />
@@ -121,23 +91,14 @@ export default function About() {
       <Acting>
         <ActingTop>
           <div>
-            <Heading>Nossa atuação</Heading>
-            <h3>
-              Nossa atuação conecta ciência, tecnologia e conhecimento local, em
-              diálogo com instituições públicas, comunidades e movimentos
-              sociais.
-            </h3>
-            <p>
-              Construímos soluções a partir das necessidades de quem vive nos
-              territórios e de quem atua em sua gestão, transformando evidências
-              em instrumentos úteis para políticas públicas e para um
-              desenvolvimento mais resiliente e sustentável.
-            </p>
+            <Heading>{t.actingTitle}</Heading>
+            <h3>{t.actingLead}</h3>
+            <p>{t.actingText}</p>
           </div>
           <Photo $ratio="465 / 196">
             <Image
               src="/redesign/sobre-atuacao.jpg"
-              alt="Roda de pessoas de mãos dadas em uma oficina com comunidades"
+              alt={t.actingPhotoAlt}
               fill
               sizes="(max-width: 1000px) 100vw, 465px"
             />
@@ -145,28 +106,24 @@ export default function About() {
           </Photo>
         </ActingTop>
         <Pillars>
-          {PILLARS.map(({ name, Icon }) => (
-            <li key={name}>
+          {PILLARS.map(({ key, Icon }) => (
+            <li key={key}>
               <IconBadge>
                 <Icon size={18} aria-hidden />
               </IconBadge>
-              {name}
+              {t.pillars[key]}
             </li>
           ))}
         </Pillars>
       </Acting>
 
       <Work>
-        <Heading>O que fazemos</Heading>
-        <p>
-          Mais do que produzir conhecimento científico, o OCA desenvolve
-          soluções capazes de apoiar a tomada de decisão e gerar impacto para a
-          sociedade.
-        </p>
-        <h3>Nossas principais áreas de atuação são:</h3>
+        <Heading>{t.workTitle}</Heading>
+        <p>{t.workText}</p>
+        <h3>{t.areasTitle}</h3>
         <Areas>
-          {AREAS.map(({ title, img }, i) => (
-            <li key={title}>
+          {AREAS.map(({ key, img }, i) => (
+            <li key={key}>
               <Photo $ratio="300 / 186" style={{ borderRadius: 0 }}>
                 <Image
                   src={img}
@@ -176,14 +133,14 @@ export default function About() {
                 />
               </Photo>
               <span>{String(i + 1).padStart(2, "0")}</span>
-              <h4>{title}</h4>
+              <h4>{t.areas[key]}</h4>
             </li>
           ))}
         </Areas>
       </Work>
 
       <Partners>
-        <Heading>Parceiros</Heading>
+        <Heading>{t.partnersTitle}</Heading>
         <PartnerLogos />
       </Partners>
     </Template>

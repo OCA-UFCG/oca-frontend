@@ -11,9 +11,6 @@ const RECAPTCHA_SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || "";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
-// Idioma do widget do reCAPTCHA; os códigos dele não são os mesmos das URLs.
-const RECAPTCHA_LANG: Record<Locale, string> = { "pt-BR": "pt-BR", en: "en" };
-
 // Inscrição no informativo: manda um e-mail pela mesma rota do formulário de
 // Contato (/api/mail, com reCAPTCHA). O reCAPTCHA só carrega quando a pessoa
 // começa a preencher, para não pesar a Home de quem só está olhando.
@@ -80,7 +77,7 @@ const NewsletterForm = ({
       {started && (
         <ReCAPTCHA
           sitekey={RECAPTCHA_SITE_KEY}
-          hl={RECAPTCHA_LANG[locale]}
+          hl={locale}
           onChange={(value) => setToken(value ?? "")}
           onExpired={() => setToken("")}
         />
