@@ -19,8 +19,8 @@ export const Wrapper = styled.footer`
   }
 `;
 
-// Menu no centro da página. Em telas largas fica entre os logos e as redes
-// sociais; em telas médias desce para uma linha própria.
+// Menu no centro da página, alinhado com a linha de baixo. Em telas largas fica
+// entre os logos e o Instagram; em telas médias desce para uma linha própria.
 export const Top = styled.div`
   display: grid;
   grid-template-columns: 1fr auto;
@@ -117,6 +117,16 @@ export const Social = styled.div`
 
   a:hover {
     opacity: 0.8;
+  }
+`;
+
+export const Extra = styled(NavList)`
+  justify-content: center;
+  gap: 8px 24px;
+
+  a {
+    font-weight: 500;
+    color: ${({ theme }) => theme.colors["primary-disabled"]};
   }
 `;
 
