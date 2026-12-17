@@ -1,0 +1,209 @@
+{
+  "meta": {
+    "title": "Caatinga Observatory",
+    "description": "Caatinga Observatory"
+  },
+  "header": {
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "language": "Language: English",
+    "languageShort": "EN"
+  },
+  "languages": {
+    "pt-BR": "Português",
+    "en": "English"
+  },
+  "nav": {
+    "home": "Home",
+    "projects": "Projects",
+    "allProjects": "All projects",
+    "research": "Research",
+    "about": "About",
+    "contact": "Contact",
+    "team": "Team",
+    "collab": "Collaborators",
+    "infra": "Infrastructure",
+    "faq": "FAQ",
+    "croqui": "Croqui"
+  },
+  "footer": {
+    "morePages": "More pages",
+    "ufcgLogoAlt": "Federal University of Campina Grande",
+    "copyright": "OCA — Caatinga and Desertification Observatory · Federal University of Campina Grande"
+  },
+  "carousel": {
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "projectCard": {
+    "platform": "Platform",
+    "period": "Period",
+    "partners": "Partners",
+    "learnMore": "Learn more"
+  },
+  "instagram": {
+    "instagram-1": "Post: Great projects are built day by day",
+    "instagram-2": "Post: PPGECA's international agenda with Western University",
+    "instagram-3": "Post: meet OCA's computing team"
+  },
+  "home": {
+    "stats": {
+      "label": "OCA in numbers",
+      "projects": "Projects",
+      "years": "Years of activity",
+      "participants": "Participants",
+      "partners": "Institutional partners"
+    },
+    "heroTitle": "Science to understand and protect the Caatinga and Northeast Brazil",
+    "heroText": "From monitoring to open data: explore the projects and platforms OCA develops for the Brazilian Semi-arid region.",
+    "heroCta": "Explore our projects",
+    "projectsEyebrow": "Portfolio",
+    "projectsTitle": "Projects",
+    "allProjects": "See all projects",
+    "platformsEyebrow": "Digital tools",
+    "platformsTitle": "Platforms",
+    "platformScreenAlt": "Screenshot of the {name} platform",
+    "access": "Open",
+    "learnMore": "Learn more",
+    "whoPhotoAlt": "OCA team gathered in front of a UFCG building",
+    "whoEyebrow": "WHO WE ARE",
+    "whoTitle": "Caatinga and Desertification Observatory",
+    "whoText": "The Caatinga and Desertification Observatory (OCA) is a transdisciplinary research, innovation and territorial intelligence group dedicated to producing evidence for public policy in Northeast Brazil, the Semi-arid region and the Caatinga.",
+    "partnersTitle": "Partners",
+    "followTitle": "Follow OCA",
+    "follow": "Follow",
+    "whatsappTitle": "WhatsApp channel",
+    "whatsappText": "Join our WhatsApp channel and get OCA news straight to your phone.",
+    "whatsappCta": "Join the channel",
+    "newsletterTitle": "Email newsletter"
+  },
+  "newsletter": {
+    "namePlaceholder": "Enter your name",
+    "nameLabel": "Name",
+    "emailPlaceholder": "Enter your email",
+    "emailLabel": "Email",
+    "submit": "Subscribe",
+    "sending": "Sending…",
+    "sent": "Subscription sent. Thank you!",
+    "error": "Could not send. Please try again."
+  },
+  "projectsPage": {
+    "title": "Projects",
+    "intro": "Our projects combine science, data and innovation to guide public decisions and support environmental conservation, drought resilience and territorial development.",
+    "numbersLabel": "Projects in numbers",
+    "numbers": {
+      "projects": "projects",
+      "platforms": "platforms",
+      "partners": "partners"
+    },
+    "all": "All projects"
+  },
+  "projectPage": {
+    "aboutProject": "About the project",
+    "openPlatform": "Open platform",
+    "platformScreenAlt": "Screenshot of the {name} platform",
+    "aboutPlatform": "About the platform",
+    "partners": "Partners",
+    "gallery": "Gallery and records",
+    "videoTitle": "Video — {name}",
+    "others": "Discover other OCA projects",
+    "allProjects": "See all projects",
+    "learnMore": "Learn more"
+  },
+  "video": {
+    "watch": "Watch: {title}",
+    "close": "Close"
+  },
+  "about": {
+    "title": "About",
+    "intro": "We turn science into solutions for more resilient and sustainable territories. We see the Caatinga and the Semi-arid region as places of people, knowledge and ways of life, and we work with communities and institutions to turn data into decisions that improve the lives of those who live and work in these territories.",
+    "whoTitle": "Who we are",
+    "whoText": "The Caatinga and Desertification Observatory (OCA) is a transdisciplinary research, innovation and territorial intelligence group dedicated to producing evidence for public policy in Northeast Brazil, the Semi-arid region and the Caatinga.",
+    "ufcgCrestAlt": "UFCG coat of arms",
+    "ufcgText": "Part of the Federal University of Campina Grande (UFCG), OCA produces knowledge and develops platforms that make data easier to access and help to understand the dynamics of these territories.",
+    "teamPhotoAlt": "OCA team gathered in front of a UFCG building",
+    "territoryTitle": "Where many see only natural features, we see territories, people and ways of life.",
+    "territoryText": "With this perspective, we study drought, land degradation and desertification to generate knowledge and solutions that contribute to conserving ecosystems, improving living conditions and strengthening the capacity of territories to face these challenges.",
+    "territoryPhotoAlt": "Waterfall between rock walls and Caatinga vegetation",
+    "actingTitle": "How we work",
+    "actingLead": "Our work connects science, technology and local knowledge, in dialogue with public institutions, communities and social movements.",
+    "actingText": "We build solutions based on the needs of those who live in the territories and those who manage them, turning evidence into useful tools for public policy and for more resilient and sustainable development.",
+    "actingPhotoAlt": "Circle of people holding hands at a community workshop",
+    "pillars": {
+      "science": "Science",
+      "technology": "Technology",
+      "localKnowledge": "Local knowledge"
+    },
+    "workTitle": "What we do",
+    "workText": "Beyond producing scientific knowledge, OCA develops solutions that support decision-making and create impact for society.",
+    "areasTitle": "Our main areas of work are:",
+    "areas": {
+      "platforms": "Digital platforms and tools to support territorial management",
+      "monitoring": "Socio-environmental monitoring and territorial intelligence",
+      "geospatial": "Geospatial analysis and remote sensing",
+      "indicators": "Indicators and evidence for public policy"
+    },
+    "partnersTitle": "Partners"
+  },
+  "contact": {
+    "title": "Contact",
+    "intro": "Get in touch with our team with any questions about OCA's projects, research and platforms. You can write to us using the form below or through our communication channels.",
+    "channelsTitle": "Our communication channels",
+    "email": "Our email",
+    "formTitle": "Talk to us",
+    "instagram": "Our Instagram",
+    "follow": "Follow",
+    "addressTitle": "Our address",
+    "addressText": "OCA is located on the main campus of the Federal University of Campina Grande (UFCG), in Campina Grande, Paraíba, Brazil.",
+    "location": "Location",
+    "building": "Building BU - Hydraulics Laboratory II",
+    "mapTitle": "Map of UFCG, Campina Grande campus"
+  },
+  "contactForm": {
+    "namePlaceholder": "Enter your name",
+    "nameLabel": "Name",
+    "emailPlaceholder": "Enter your email",
+    "emailLabel": "Email",
+    "messagePlaceholder": "Enter your message",
+    "messageLabel": "Message",
+    "status": {
+      "default": "Send",
+      "loading": "Sending...",
+      "success": "Message sent",
+      "error": "Send again"
+    }
+  },
+  "research": {
+    "title": "Research",
+    "intro": "We carry out networked research to understand the environmental, climatic and socioeconomic dynamics of the Caatinga and to inform public policies for the conservation and sustainable use of natural resources.",
+    "numbersLabel": "Research in numbers",
+    "numbers": {
+      "publications": "publications",
+      "researchers": "researchers"
+    },
+    "linesEyebrow": "WHAT WE RESEARCH",
+    "linesTitle": "Research lines",
+    "linesText": "Our research brings together different fields of knowledge and is carried out by PhDs, master's graduates and undergraduate and graduate students from UFCG and partner institutions. This work is organized into four lines:",
+    "lines": {
+      "ecosystemServices": "Assessment of Ecosystem Services in the Semi-arid Region",
+      "modeling": "Environmental and climate modeling of the Caatinga",
+      "platforms": "Development of Computational Platforms for Socio-environmental Management",
+      "desertification": "Desertification monitoring"
+    }
+  },
+  "publications": {
+    "searchPlaceholder": "Search by title, author or journal",
+    "searchLabel": "Search publications",
+    "type": "Research type",
+    "year": "Year",
+    "filter": "Filter",
+    "activeFilters": "Active filters:",
+    "removeFilter": "Remove filter {value}",
+    "clearAll": "Clear all",
+    "title": "Publications",
+    "result": "result",
+    "results": "results",
+    "read": "Read",
+    "empty": "No publications match these filters."
+  }
+}

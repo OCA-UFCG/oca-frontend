@@ -1,4 +1,5 @@
 import { Document } from "@contentful/rich-text-types";
+import type { CommonDictionary } from "@/i18n/dictionaries";
 
 export interface IImage {
   url: string;
@@ -33,6 +34,8 @@ export interface IOCAChannel {
 
 export interface ISection {
   name: string;
+  navKey?: keyof CommonDictionary["nav"];
+  projectSlug?: string; // item do menu Projetos: o nome vem de CommonDictionary.projectMenu
   path?: string;
   children?: { [key: string]: ISection };
 }
@@ -124,7 +127,6 @@ export interface INews {
 export interface IContactStatus {
   [status: string]: {
     icon: string;
-    message: string;
     animation?: string;
   };
 }

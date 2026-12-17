@@ -3,6 +3,8 @@ import Template from "@/templates/hubTemplate";
 import ContactForm from "@/components/ContactForm/ContactForm";
 import { CONTACT_EMAIL, INSTAGRAM_URL } from "@/utils/constants";
 import { InstagramGrid } from "@/components/Redesign/Blocks";
+import { type LocaleParams } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
 import {
   Address,
   Channels,
@@ -25,24 +27,22 @@ import {
 const MAP_URL =
   "https://maps.google.com/maps?q=Universidade+Federal+de+Campina+Grande,+Rua+Apr%C3%ADgio+Veloso,+882&z=16&output=embed";
 
-const ContactUsPage = () => {
+const ContactUsPage = ({ params }: LocaleParams) => {
+  const { contact: t, contactForm } = getDictionary(params.lang);
+
   return (
     <Template>
       <Hero $blob="/redesign/blob-rosa.svg">
-        <Title>Contato</Title>
-        <Lead>
-          Entre em contato com nossa equipe para tirar dúvidas sobre os
-          projetos, pesquisas e plataformas do OCA. Você pode nos escrever pelo
-          formulário abaixo ou pelos nossos canais de comunicação.
-        </Lead>
+        <Title>{t.title}</Title>
+        <Lead>{t.intro}</Lead>
       </Hero>
 
       <Channels>
-        <Heading>Nossos canais de comunicação</Heading>
+        <Heading>{t.channelsTitle}</Heading>
         <Grid>
           <Column>
             <Card>
-              <Label>Nosso e-mail</Label>
+              <Label>{t.email}</Label>
               <Value>
                 <IconBadge>
                   <LuMail size={18} aria-hidden />
@@ -55,14 +55,14 @@ const ContactUsPage = () => {
                 <IconBadge>
                   <LuMail size={18} aria-hidden />
                 </IconBadge>
-                Fale conosco
+                {t.formTitle}
               </Value>
-              <ContactForm />
+              <ContactForm locale={params.lang} t={contactForm} />
             </Card>
           </Column>
 
           <Card>
-            <Label>Nosso Instagram</Label>
+            <Label>{t.instagram}</Label>
             <Value>
               <IconBadge>
                 <LuInstagram size={18} aria-hidden />
@@ -71,36 +71,33 @@ const ContactUsPage = () => {
                 @oca.ufcg
               </a>
             </Value>
-            <InstagramGrid count={6} />
+            <InstagramGrid count={6} locale={params.lang} />
             <ButtonLink
               href={INSTAGRAM_URL}
               target="_blank"
               rel="noopener noreferrer"
             >
-              Seguir
+              {t.follow}
             </ButtonLink>
           </Card>
         </Grid>
       </Channels>
 
       <Address>
-        <Heading>Nosso endereço</Heading>
-        <Lead>
-          O OCA fica no campus sede da Universidade Federal de Campina Grande
-          (UFCG), em Campina Grande, na Paraíba.
-        </Lead>
+        <Heading>{t.addressTitle}</Heading>
+        <Lead>{t.addressText}</Lead>
         <Card>
-          <Label>Localização</Label>
+          <Label>{t.location}</Label>
           <Value>
             <IconBadge>
               <LuMap size={18} aria-hidden />
             </IconBadge>
             UFCG - Rua Aprígio Veloso, 882, Campina Grande (PB)
           </Value>
-          <Label>Bloco BU - Laboratório de Hidráulica II</Label>
+          <Label>{t.building}</Label>
           <MapFrame
             src={MAP_URL}
-            title="Mapa da UFCG, campus Campina Grande"
+            title={t.mapTitle}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
           />

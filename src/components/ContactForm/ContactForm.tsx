@@ -12,10 +12,18 @@ import { FormEvent, useRef, useState } from "react";
 import { contactStatus } from "@/utils/constants";
 import { sleep } from "@/utils/functions";
 import ReCAPTCHA from "react-google-recaptcha";
+import type { Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries";
 
 const RECAPTCHA_SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || "";
 
-const ContactForm = () => {
+const ContactForm = ({
+  locale,
+  t,
+}: {
+  locale: Locale;
+  t: Dictionary["contactForm"];
+}) => {
   const recaptchaRef = useRef<ReCAPTCHA>(null);
   const [token, setToken] = useState("");
   const [isFormValid, setIsFormValid] = useState(false);
@@ -78,28 +86,29 @@ const ContactForm = () => {
         type="text"
         id="name"
         name="name"
-        placeholder="Digite seu nome"
-        aria-label="Nome"
+        placeholder={t.namePlaceholder}
+        aria-label={t.nameLabel}
         required
       />
       <FormularyInput
         type="email"
         id="email"
         name="email"
-        placeholder="Digite seu melhor e-mail"
-        aria-label="E-mail"
+        placeholder={t.emailPlaceholder}
+        aria-label={t.emailLabel}
         required
       />
       <FormularyTextArea
         id="message"
         name="message"
-        placeholder="Digite sua mensagem"
-        aria-label="Mensagem"
+        placeholder={t.messagePlaceholder}
+        aria-label={t.messageLabel}
         required
       />
       <ReCAPTCHA
         sitekey={RECAPTCHA_SITE_KEY}
         ref={recaptchaRef}
+        hl={locale}
         onChange={(token) => token && setToken(token)}
         onExpired={() => setToken("")}
       />
@@ -109,7 +118,7 @@ const ContactForm = () => {
         $isFormValid={isFormValid && !!token}
         disabled={!isFormValid || !token || isLoading}
       >
-        <TextInButton>{contactStatus[sendStatus].message}</TextInButton>
+        <TextInButton>{t.status[sendStatus]}</TextInButton>
         <Icon
           className={contactStatus[sendStatus].animation || ""}
           id={contactStatus[sendStatus].icon}

@@ -218,17 +218,15 @@ export const LangMenu = styled(Submenu)`
   min-width: 160px;
 `;
 
-export const LangOption = styled.button`
+// Link e não botão: cada idioma é uma URL própria (/... e /en/...).
+export const LangOption = styled(Link)`
   ${item}
   width: 100%;
   font-family: inherit;
-  background: none;
-  border: none;
   color: ${({ theme }) => theme.colors["text-primary"]};
-  cursor: pointer;
+  text-decoration: none;
 
-  &:disabled {
-    color: ${({ theme }) => theme.colors["text-muted"]};
-    cursor: not-allowed;
+  &[aria-current="true"] {
+    font-weight: 600;
   }
 `;

@@ -18,6 +18,8 @@ import {
 } from "./MapsSections.styles";
 import { MapTiffContext, MapTiffProvider } from "@/contexts/MapContext";
 import Link from "next/link";
+import { localizePath } from "@/i18n/config";
+import { useLocale } from "@/i18n/LocaleProvider";
 import { MapLegend } from "@/components/MapLegend/MapLegend";
 import MapDescription from "@/components/MapDescription/MapDescription";
 
@@ -30,6 +32,7 @@ const MapPageWrapper = ({ tiffs }: { tiffs: IEEInfo[] }) => (
 );
 
 export const MapSection = () => {
+  const { locale } = useLocale();
   const {
     currentVisu,
     tiffs,
@@ -67,7 +70,7 @@ export const MapSection = () => {
       <HeaderWrapper>
         <MenuWrapper>
           <MapsMenu />
-          <Link href="/">
+          <Link href={localizePath("/", locale)}>
             <HomeImage id="home" size={16} />
           </Link>
         </MenuWrapper>

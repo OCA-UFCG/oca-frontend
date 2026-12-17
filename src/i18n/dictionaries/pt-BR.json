@@ -1,0 +1,209 @@
+{
+  "meta": {
+    "title": "Observatório da Caatinga",
+    "description": "Observatório da Caatinga"
+  },
+  "header": {
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu",
+    "language": "Idioma: português",
+    "languageShort": "PT"
+  },
+  "languages": {
+    "pt-BR": "Português",
+    "en": "English"
+  },
+  "nav": {
+    "home": "Início",
+    "projects": "Projetos",
+    "allProjects": "Todos os projetos",
+    "research": "Pesquisa",
+    "about": "Sobre",
+    "contact": "Contato",
+    "team": "Equipe",
+    "collab": "Colaboradores",
+    "infra": "Infraestrutura",
+    "faq": "FAQ",
+    "croqui": "Croqui"
+  },
+  "footer": {
+    "morePages": "Mais páginas",
+    "ufcgLogoAlt": "Universidade Federal de Campina Grande",
+    "copyright": "OCA — Observatório da Caatinga e Desertificação · Universidade Federal de Campina Grande"
+  },
+  "carousel": {
+    "previous": "Anterior",
+    "next": "Próximo"
+  },
+  "projectCard": {
+    "platform": "Plataforma",
+    "period": "Período",
+    "partners": "Parceiros",
+    "learnMore": "Saiba mais"
+  },
+  "instagram": {
+    "instagram-1": "Post: Grandes projetos se constroem no cotidiano",
+    "instagram-2": "Post: agenda internacional do PPGECA com a Western University",
+    "instagram-3": "Post: conhecendo a equipe de computação do OCA"
+  },
+  "home": {
+    "stats": {
+      "label": "O OCA em números",
+      "projects": "Projetos",
+      "years": "Anos de atuação",
+      "participants": "Participantes",
+      "partners": "Parceiros institucionais"
+    },
+    "heroTitle": "Ciência para entender e proteger a Caatinga e o Nordeste",
+    "heroText": "Do monitoramento aos dados abertos: conheça os projetos e as plataformas que o OCA desenvolve para o Semiárido brasileiro.",
+    "heroCta": "Conheça nossos projetos",
+    "projectsEyebrow": "Portfólio",
+    "projectsTitle": "Projetos",
+    "allProjects": "Ver todos os projetos",
+    "platformsEyebrow": "Ferramentas digitais",
+    "platformsTitle": "Plataformas",
+    "platformScreenAlt": "Tela da plataforma {name}",
+    "access": "Acessar",
+    "learnMore": "Saiba mais",
+    "whoPhotoAlt": "Equipe do OCA reunida em frente a um prédio da UFCG",
+    "whoEyebrow": "QUEM SOMOS",
+    "whoTitle": "Observatório da Caatinga e Desertificação",
+    "whoText": "O Observatório da Caatinga e Desertificação (OCA) é um grupo transdisciplinar de pesquisa, inovação e inteligência territorial dedicado à produção de evidências para políticas públicas no Nordeste, no Semiárido e na Caatinga.",
+    "partnersTitle": "Parceiros",
+    "followTitle": "Acompanhe o OCA",
+    "follow": "Seguir",
+    "whatsappTitle": "Canal no WhatsApp",
+    "whatsappText": "Entre no nosso canal no WhatsApp e receba novidades sobre o OCA diretamente no celular.",
+    "whatsappCta": "Entrar no canal",
+    "newsletterTitle": "Informativo por e-mail"
+  },
+  "newsletter": {
+    "namePlaceholder": "Digite seu nome",
+    "nameLabel": "Nome",
+    "emailPlaceholder": "Digite seu melhor e-mail",
+    "emailLabel": "E-mail",
+    "submit": "Inscrever-se",
+    "sending": "Enviando…",
+    "sent": "Inscrição enviada. Obrigado!",
+    "error": "Não foi possível enviar. Tente de novo."
+  },
+  "projectsPage": {
+    "title": "Projetos",
+    "intro": "Nossos projetos integram ciência, dados e inovação para orientar decisões públicas e apoiar ações de conservação ambiental, convivência com a seca e desenvolvimento territorial.",
+    "numbersLabel": "Projetos em números",
+    "numbers": {
+      "projects": "projetos",
+      "platforms": "plataformas",
+      "partners": "parceiros"
+    },
+    "all": "Todos os projetos"
+  },
+  "projectPage": {
+    "aboutProject": "Sobre o projeto",
+    "openPlatform": "Acessar plataforma",
+    "platformScreenAlt": "Tela da plataforma {name}",
+    "aboutPlatform": "Sobre a plataforma",
+    "partners": "Parceiros",
+    "gallery": "Galeria e registros",
+    "videoTitle": "Vídeo — {name}",
+    "others": "Conheça outros projetos do OCA",
+    "allProjects": "Ver todos os projetos",
+    "learnMore": "Saiba mais"
+  },
+  "video": {
+    "watch": "Assistir: {title}",
+    "close": "Fechar"
+  },
+  "about": {
+    "title": "Sobre",
+    "intro": "Transformamos ciência em soluções para territórios mais resilientes e sustentáveis. Olhamos para a Caatinga e o Semiárido como lugares de pessoas, saberes e modos de vida, e trabalhamos com comunidades e instituições para transformar dados em decisões que melhoram a vida de quem vive e atua nesses territórios.",
+    "whoTitle": "Quem somos",
+    "whoText": "O Observatório da Caatinga e Desertificação (OCA) é um grupo transdisciplinar de pesquisa, inovação e inteligência territorial dedicado à produção de evidências para políticas públicas no Nordeste, no Semiárido e na Caatinga.",
+    "ufcgCrestAlt": "Brasão da UFCG",
+    "ufcgText": "Vinculado à Universidade Federal de Campina Grande (UFCG), o OCA produz conhecimento e desenvolve plataformas que facilitam o acesso a dados e ajudam a compreender as dinâmicas desses territórios.",
+    "teamPhotoAlt": "Equipe do OCA reunida em frente a um prédio da UFCG",
+    "territoryTitle": "Onde muitos veem apenas características naturais, enxergamos territórios, pessoas e modos de vida.",
+    "territoryText": "Com esse olhar, estudamos as secas, a degradação da terra e a desertificação para gerar conhecimento e soluções que contribuam para a conservação dos ecossistemas, a melhoria das condições de vida e o fortalecimento da capacidade dos territórios de enfrentar esses desafios.",
+    "territoryPhotoAlt": "Cachoeira entre paredões de pedra e vegetação da Caatinga",
+    "actingTitle": "Nossa atuação",
+    "actingLead": "Nossa atuação conecta ciência, tecnologia e conhecimento local, em diálogo com instituições públicas, comunidades e movimentos sociais.",
+    "actingText": "Construímos soluções a partir das necessidades de quem vive nos territórios e de quem atua em sua gestão, transformando evidências em instrumentos úteis para políticas públicas e para um desenvolvimento mais resiliente e sustentável.",
+    "actingPhotoAlt": "Roda de pessoas de mãos dadas em uma oficina com comunidades",
+    "pillars": {
+      "science": "Ciência",
+      "technology": "Tecnologia",
+      "localKnowledge": "Conhecimento local"
+    },
+    "workTitle": "O que fazemos",
+    "workText": "Mais do que produzir conhecimento científico, o OCA desenvolve soluções capazes de apoiar a tomada de decisão e gerar impacto para a sociedade.",
+    "areasTitle": "Nossas principais áreas de atuação são:",
+    "areas": {
+      "platforms": "Plataformas digitais e ferramentas de apoio à gestão territorial",
+      "monitoring": "Monitoramento socioambiental e inteligência territorial",
+      "geospatial": "Análise geoespacial e sensoriamento remoto",
+      "indicators": "Indicadores e evidências para políticas públicas"
+    },
+    "partnersTitle": "Parceiros"
+  },
+  "contact": {
+    "title": "Contato",
+    "intro": "Entre em contato com nossa equipe para tirar dúvidas sobre os projetos, pesquisas e plataformas do OCA. Você pode nos escrever pelo formulário abaixo ou pelos nossos canais de comunicação.",
+    "channelsTitle": "Nossos canais de comunicação",
+    "email": "Nosso e-mail",
+    "formTitle": "Fale conosco",
+    "instagram": "Nosso Instagram",
+    "follow": "Seguir",
+    "addressTitle": "Nosso endereço",
+    "addressText": "O OCA fica no campus sede da Universidade Federal de Campina Grande (UFCG), em Campina Grande, na Paraíba.",
+    "location": "Localização",
+    "building": "Bloco BU - Laboratório de Hidráulica II",
+    "mapTitle": "Mapa da UFCG, campus Campina Grande"
+  },
+  "contactForm": {
+    "namePlaceholder": "Digite seu nome",
+    "nameLabel": "Nome",
+    "emailPlaceholder": "Digite seu melhor e-mail",
+    "emailLabel": "E-mail",
+    "messagePlaceholder": "Digite sua mensagem",
+    "messageLabel": "Mensagem",
+    "status": {
+      "default": "Enviar",
+      "loading": "Enviando...",
+      "success": "Mensagem enviada",
+      "error": "Enviar novamente"
+    }
+  },
+  "research": {
+    "title": "Pesquisas",
+    "intro": "Desenvolvemos pesquisas em rede para compreender as dinâmicas ambientais, climáticas e socioeconômicas da Caatinga e subsidiar políticas públicas voltadas à conservação e ao uso sustentável dos recursos naturais.",
+    "numbersLabel": "Pesquisa em números",
+    "numbers": {
+      "publications": "publicações",
+      "researchers": "pesquisadores"
+    },
+    "linesEyebrow": "O QUE PESQUISAMOS",
+    "linesTitle": "Linhas de pesquisa",
+    "linesText": "Nossas pesquisas integram diferentes áreas do conhecimento e são desenvolvidas por doutores, mestres e estudantes de graduação e pós-graduação da UFCG e de instituições parceiras. Esse trabalho se organiza em quatro linhas:",
+    "lines": {
+      "ecosystemServices": "Avaliação de Serviços Ecossistêmicos no Semiárido",
+      "modeling": "Modelagem ambiental e climática da Caatinga",
+      "platforms": "Desenvolvimento de Plataformas Computacionais para Gestão Socioambiental",
+      "desertification": "Monitoramento da desertificação"
+    }
+  },
+  "publications": {
+    "searchPlaceholder": "Buscar por título, autor ou revista",
+    "searchLabel": "Buscar publicações",
+    "type": "Tipo de pesquisa",
+    "year": "Ano",
+    "filter": "Filtrar",
+    "activeFilters": "Filtros ativos:",
+    "removeFilter": "Remover filtro {value}",
+    "clearAll": "Limpar tudo",
+    "title": "Publicações",
+    "result": "resultado",
+    "results": "resultados",
+    "read": "Ler",
+    "empty": "Nenhuma publicação com esses filtros."
+  }
+}
