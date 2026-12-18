@@ -104,6 +104,12 @@ const NewsBrowser = ({
         </Section>
       )}
 
+      {!searching && items.length === 0 && (
+        <Section as="div">
+          <Empty>{t.empty}</Empty>
+        </Section>
+      )}
+
       {(searching || rest.length > 0) && (
         <Section>
           <Top>
