@@ -236,7 +236,7 @@ export const Main = styled.main<{ $backThumb: string }>`
   transition: 0.3s;
 
   background-image: url(${({ $backThumb }) =>
-    $backThumb === "true" ? "background.png" : "padrao-verde.png"});
+    $backThumb === "true" ? "/background.png" : "/padrao-verde.png"});
 
   background-size: ${({ $backThumb }) => $backThumb === "false" && "60vw"};
   background-repeat: ${({ $backThumb }) =>

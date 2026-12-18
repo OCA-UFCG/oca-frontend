@@ -1,5 +1,6 @@
 "use client";
 
+import { Fragment } from "react";
 import Image from "next/image";
 import { localizePath } from "@/i18n/config";
 import { useLocale, useSectionLabel } from "@/i18n/LocaleProvider";
@@ -22,13 +23,25 @@ import {
   Wrapper,
 } from "./Footer.styles";
 
-const Footer = () => {
+const Footer = ({ compact = false }: { compact?: boolean }) => {
   const { locale, t } = useLocale();
   const label = useSectionLabel();
 
+  const extraLinks = (
+    <Extra aria-label={t.footer.morePages}>
+      {footerLinks.map((item) => (
+        <li key={item.path}>
+          <NavLink href={localizePath(item.path ?? "/", locale)}>
+            {label(item)}
+          </NavLink>
+        </li>
+      ))}
+    </Extra>
+  );
+
   return (
     <Wrapper>
-      <Top>
+      <Top $compact={compact}>
         <Logos>
           <Image
             src="/redesign/logo-ufcg-branco.svg"
@@ -39,15 +52,29 @@ const Footer = () => {
           <OcaLogo src="/oca_logan.svg" alt="OCA" width={149} height={76} />
         </Logos>
 
-        <NavList>
-          {Object.entries(sections).map(([key, item]) => (
-            <li key={key}>
-              <NavLink href={item.path ? localizePath(item.path, locale) : "#"}>
-                {label(item)}
-              </NavLink>
-            </li>
-          ))}
-        </NavList>
+        <div>
+          <NavList>
+            {Object.entries(sections).map(([key, item]) => (
+              <Fragment key={key}>
+                {compact && key === "research" && (
+                  <li>
+                    <NavLink href={localizePath("/map", locale)}>
+                      {t.nav.data}
+                    </NavLink>
+                  </li>
+                )}
+                <li>
+                  <NavLink
+                    href={item.path ? localizePath(item.path, locale) : "#"}
+                  >
+                    {label(item)}
+                  </NavLink>
+                </li>
+              </Fragment>
+            ))}
+          </NavList>
+          {compact && extraLinks}
+        </div>
 
         <Social>
           {channels.map(({ name, href, icon }) => (
@@ -64,16 +91,7 @@ const Footer = () => {
         </Social>
       </Top>
 
-      <Extra aria-label={t.footer.morePages}>
-        {footerLinks.map((item) => (
-          <li key={item.path}>
-            <NavLink href={localizePath(item.path ?? "/", locale)}>
-              {label(item)}
-            </NavLink>
-          </li>
-        ))}
-      </Extra>
-
+      {!compact && extraLinks}
       <Divider />
 
       <Bottom>

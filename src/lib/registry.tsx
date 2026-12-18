@@ -21,7 +21,10 @@ export default function StyledComponentsRegistry({
   });
 
   // If on client, render children without sheet
-  if (typeof window !== "undefined") return <>{children}</>;
+  if (typeof window !== "undefined")
+    return (
+      <StyleSheetManager enableVendorPrefixes>{children}</StyleSheetManager>
+    );
 
   // Otherwise, collect styles on server
   return (

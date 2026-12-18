@@ -8,9 +8,12 @@ import {
 } from "./interfaces";
 import { PROJECTS } from "./projects";
 
-export const REVALIDATE = process.env.NEXT_PUBLIC_CONTENTFUL_PREVIEW
-  ? 60
-  : 3600;
+// O build de produção pode herdar o .env local no Docker.
+export const CONTENTFUL_PREVIEW =
+  process.env.NODE_ENV === "development" &&
+  Boolean(process.env.NEXT_PUBLIC_CONTENTFUL_PREVIEW);
+
+export const REVALIDATE = CONTENTFUL_PREVIEW ? 60 : 3600;
 
 export const SITE_URL = "https://oca.ufcg.edu.br"; // domínio oficial (oca.lsd redireciona pra cá)
 
@@ -93,6 +96,7 @@ export const sections: ISections = {
   },
   research: { name: "Pesquisa", navKey: "research", path: "/pesquisa" },
   about: { name: "Sobre", navKey: "about", path: "/about" },
+  news: { name: "Notícias", navKey: "news", path: "/noticias" },
   contact: { name: "Contato", navKey: "contact", path: "/contact-us" },
 };
 

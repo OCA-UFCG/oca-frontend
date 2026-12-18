@@ -21,7 +21,7 @@ export const Wrapper = styled.footer`
 
 // Menu no centro da página, alinhado com a linha de baixo. Em telas largas fica
 // entre os logos e o Instagram; em telas médias desce para uma linha própria.
-export const Top = styled.div`
+export const Top = styled.div<{ $compact: boolean }>`
   display: grid;
   grid-template-columns: 1fr auto;
   grid-template-areas:
@@ -36,6 +36,8 @@ export const Top = styled.div`
 
   > :nth-child(2) {
     grid-area: nav;
+    display: grid;
+    gap: 12px;
   }
 
   > :nth-child(3) {
@@ -43,9 +45,17 @@ export const Top = styled.div`
     justify-self: end;
   }
 
-  @media (min-width: 1480px) {
+  @media (min-width: ${({ $compact }) => ($compact ? 1300 : 1480)}px) {
     grid-template-columns: 1fr auto 1fr;
     grid-template-areas: "logos nav social";
+    ${({ $compact }) =>
+      $compact &&
+      `
+      > :nth-child(1) img { height: 50px; }
+      > :nth-child(2) { gap: 0; }
+      ul { gap: 16px; }
+      li a { padding-block: 5px; }
+    `}
   }
 
   @media (${MOBILE}) {

@@ -27,7 +27,7 @@ const isActive = (pathname: string, { path, children }: ISection): boolean =>
   (path === "/" ? pathname === "/" : !!path && pathname.startsWith(path)) ||
   Object.values(children ?? {}).some((child) => isActive(pathname, child));
 
-const Header = () => {
+const Header = ({ compact = false }: { compact?: boolean }) => {
   const { locale, t } = useLocale();
 
   // Caminho sem o /en: é o que se compara com os paths de constants.ts.
@@ -36,7 +36,7 @@ const Header = () => {
   const label = useSectionLabel();
 
   return (
-    <Bar $overlay={pathname === "/"}>
+    <Bar $compact={compact} $overlay={pathname === "/"}>
       <MenuButton
         type="button"
         aria-label={open ? t.header.closeMenu : t.header.openMenu}
