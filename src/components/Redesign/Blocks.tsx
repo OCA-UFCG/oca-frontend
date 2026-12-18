@@ -3,6 +3,7 @@ import Link from "next/link";
 import { LuArrowRight, LuCalendarDays, LuTag } from "react-icons/lu";
 import { localizePath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { getLatestInstagramPosts } from "@/lib/instagram";
 import { IProject } from "@/utils/projects";
 import { INSTAGRAM_POSTS, INSTAGRAM_URL, PARTNERS } from "@/utils/constants";
 import {
@@ -14,32 +15,55 @@ import {
   SparkleSvg,
 } from "./styles";
 
-// Grade de posts fixos do Instagram; repete a lista até completar `count`.
-export const InstagramGrid = ({
+interface GridPost {
+  key: string;
+  src: string;
+  href: string;
+  alt: string;
+}
+
+// Posts fixos do repositório: reserva para quando não há token ou a API falha.
+const fixedPosts = (count: number, locale: Locale): GridPost[] =>
+  Array.from({ length: count }, (_, i) => {
+    const { id, src } = INSTAGRAM_POSTS[i % INSTAGRAM_POSTS.length];
+
+    return {
+      key: `${id}-${i}`,
+      src,
+      href: INSTAGRAM_URL,
+      alt: getDictionary(locale).instagram[id],
+    };
+  });
+
+// Últimos posts do @oca.ufcg (src/lib/instagram.ts); se vierem menos que `count`,
+// completa com os fixos para a grade nunca ficar vazia.
+export const InstagramGrid = async ({
   count,
   locale,
 }: {
   count: number;
   locale: Locale;
-}) => (
-  <Posts>
-    {Array.from({ length: count }, (_, i) => {
-      const { id, src } = INSTAGRAM_POSTS[i % INSTAGRAM_POSTS.length];
-      const alt = getDictionary(locale).instagram[id];
+}) => {
+  const latest: GridPost[] = (await getLatestInstagramPosts(count)).map(
+    (post) => ({
+      key: post.id,
+      src: post.imageUrl,
+      href: post.permalink,
+      alt: post.alt,
+    }),
+  );
+  const posts = [...latest, ...fixedPosts(count - latest.length, locale)];
 
-      return (
-        <a
-          key={i}
-          href={INSTAGRAM_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+  return (
+    <Posts>
+      {posts.map(({ key, src, href, alt }) => (
+        <a key={key} href={href} target="_blank" rel="noopener noreferrer">
           <Image src={src} alt={alt} fill sizes="200px" />
         </a>
-      );
-    })}
-  </Posts>
-);
+      ))}
+    </Posts>
+  );
+};
 
 // Sem `names`, mostra todos os parceiros do OCA.
 export const PartnerLogos = ({ names }: { names?: string[] }) => (

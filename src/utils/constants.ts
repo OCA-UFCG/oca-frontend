@@ -34,7 +34,7 @@ export const channels: IOCAChannel[] = [
 
 export const CONTACT_EMAIL = "obs.caatinga@gmail.com";
 
-// ponytail: posts fixos no repositório; trocar pelos 6 mais recentes quando a OCA mandar
+// Reserva da grade do Instagram: só aparecem quando INSTAGRAM_ACCESS_TOKEN falta ou a API falha.
 // O texto alternativo de cada post fica em "instagram" nos dicionários de src/i18n, pelo id.
 export const INSTAGRAM_POSTS = [
   { id: "instagram-1", src: "/redesign/instagram-1.jpg" },
