@@ -1,7 +1,12 @@
 const ENVIRONMENT = process.env.CONTENTFUL_ENVIRONMENT || "master";
-const ACCESS_TOKEN = process.env.NEXT_PUBLIC_CONTENTFUL_ACCESS_TOKEN || "";
 const SPACE_ID = process.env.NEXT_PUBLIC_CONTENTFUL_SPACE || "";
 const USE_PREVIEW = process.env.NEXT_PUBLIC_CONTENTFUL_PREVIEW ? true : false;
+
+// Com o preview ligado, a API só aceita o token da Preview API (lê rascunhos).
+const ACCESS_TOKEN =
+  (USE_PREVIEW && process.env.CONTENTFUL_PREVIEW_ACCESS_TOKEN) ||
+  process.env.NEXT_PUBLIC_CONTENTFUL_ACCESS_TOKEN ||
+  "";
 const CONTENTFUL_ENDPOINT = `https://graphql.contentful.com/content/v1/spaces/${SPACE_ID}/environments/${ENVIRONMENT}`;
 import { ApolloClient, InMemoryCache, HttpLink } from "@apollo/client";
 

@@ -17,8 +17,10 @@
     "home": "Início",
     "projects": "Projetos",
     "allProjects": "Todos os projetos",
+    "data": "Dados",
     "research": "Pesquisa",
     "about": "Sobre",
+    "news": "Notícias",
     "contact": "Contato",
     "team": "Equipe",
     "collab": "Colaboradores",
@@ -205,5 +207,35 @@
     "results": "resultados",
     "read": "Ler",
     "empty": "Nenhuma publicação com esses filtros."
+  },
+  "newsPage": {
+    "title": "Notícias",
+    "intro": "Acompanhe as novidades do Observatório da Caatinga e Desertificação: pesquisas, eventos, publicações e ações em campo no semiárido brasileiro.",
+    "searchPlaceholder": "Buscar notícias",
+    "searchLabel": "Buscar notícias",
+    "featured": "Em destaque",
+    "more": "Mais notícias",
+    "results": "Resultados da busca",
+    "countOne": "1 notícia",
+    "countMany": "{count} notícias",
+    "empty": "Nenhuma notícia encontrada.",
+    "pagination": "Paginação das notícias",
+    "previous": "Voltar",
+    "next": "Próxima",
+    "page": "Página {page}"
+  },
+  "newsCard": {
+    "read": "Ler notícia",
+    "date": "Data de publicação"
+  },
+  "newsArticle": {
+    "breadcrumb": "Trilha de navegação",
+    "home": "Início",
+    "readingTime": "{minutes} min de leitura",
+    "by": "Por {author}",
+    "share": "Compartilhar",
+    "copied": "Link copiado",
+    "related": "Leia também",
+    "seeAll": "Ver todas as notícias"
   }
 }

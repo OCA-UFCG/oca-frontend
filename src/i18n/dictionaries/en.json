@@ -17,14 +17,16 @@
     "home": "Home",
     "projects": "Projects",
     "allProjects": "All projects",
+    "data": "Data",
     "research": "Research",
     "about": "About",
+    "news": "News",
     "contact": "Contact",
     "team": "Team",
     "collab": "Collaborators",
     "infra": "Infrastructure",
     "faq": "FAQ",
-    "croqui": "Croqui"
+    "croqui": "Sketch map"
   },
   "footer": {
     "morePages": "More pages",
@@ -205,5 +207,35 @@
     "results": "results",
     "read": "Read",
     "empty": "No publications match these filters."
+  },
+  "newsPage": {
+    "title": "News",
+    "intro": "Keep up with the latest from the Caatinga and Desertification Observatory: research, events, publications and fieldwork in the Brazilian semi-arid region.",
+    "searchPlaceholder": "Search news",
+    "searchLabel": "Search news",
+    "featured": "Featured",
+    "more": "More news",
+    "results": "Search results",
+    "countOne": "1 article",
+    "countMany": "{count} articles",
+    "empty": "No news found.",
+    "pagination": "News pagination",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {page}"
+  },
+  "newsCard": {
+    "read": "Read more",
+    "date": "Publication date"
+  },
+  "newsArticle": {
+    "breadcrumb": "Breadcrumb",
+    "home": "Home",
+    "readingTime": "{minutes} min read",
+    "by": "By {author}",
+    "share": "Share",
+    "copied": "Link copied",
+    "related": "Read also",
+    "seeAll": "See all news"
   }
 }

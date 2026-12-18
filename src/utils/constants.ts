@@ -93,6 +93,7 @@ export const sections: ISections = {
   },
   research: { name: "Pesquisa", navKey: "research", path: "/pesquisa" },
   about: { name: "Sobre", navKey: "about", path: "/about" },
+  news: { name: "Notícias", navKey: "news", path: "/noticias" },
   contact: { name: "Contato", navKey: "contact", path: "/contact-us" },
 };
 

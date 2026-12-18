@@ -33,7 +33,7 @@ const overlay = css`
   }
 `;
 
-export const Bar = styled.header<{ $overlay: boolean }>`
+export const Bar = styled.header<{ $overlay: boolean; $compact: boolean }>`
   position: sticky;
   top: 0;
   z-index: 10;
@@ -43,6 +43,19 @@ export const Bar = styled.header<{ $overlay: boolean }>`
   width: 100%;
   box-sizing: border-box;
   padding: 12px 80px;
+
+  @media (min-width: 1001px) {
+    ${({ $compact }) =>
+      $compact &&
+      css`
+        padding-block: 18px;
+        > a img {
+          width: 99px;
+          height: 47px;
+          object-fit: contain;
+        }
+      `}
+  }
   background-color: ${({ theme }) => theme.colors.surface};
   border-bottom: 2px solid ${({ theme }) => theme.colors["primary-disabled"]};
 
